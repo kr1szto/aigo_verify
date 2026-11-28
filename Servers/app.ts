@@ -71,6 +71,9 @@ export function createApp(preRoutesMiddleware?: RequestHandler[]): express.Appli
         "X-Requested-With",
         "X-CSRF-Token",
         "X-Client-Date",
+        "If-Match",
+        "MCP-Protocol-Version",
+        "Mcp-Session-Id",
       ],
     }),
   );

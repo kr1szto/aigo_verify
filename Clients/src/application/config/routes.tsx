@@ -34,6 +34,7 @@ const JoinOrganization = lazyRoute(
 );
 
 // ── Core dashboard routes ─────────────────────────────────────────────
+const AigoWorkspace = lazyRoute(() => import("../../presentation/pages/Aigo"));
 const VWHome = lazyRoute(() => import("../../presentation/pages/Home/1.0Home"));
 const Vendors = lazyRoute(() => import("../../presentation/pages/Vendors"));
 const Setting = lazyRoute(() => import("../../presentation/pages/SettingsPage"));
@@ -269,6 +270,8 @@ export const createRoutes = (
     path="/"
     element={<ProtectedRoute Component={Dashboard} reloadTrigger={triggerSidebar} />}
   >
+    <Route path="/aigo" element={<Suspense fallback={<LazyFallback />}><AigoWorkspace /></Suspense>} />
+    <Route path="/aigo/:aiId" element={<Suspense fallback={<LazyFallback />}><AigoWorkspace /></Suspense>} />
     <Route
       path="/vendors"
       element={

@@ -71,6 +71,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   // Top level items
   const topItems: SidebarMenuItem[] = [
+    { id: "aigo", label: "AIGO workspace", icon: navIcon(<Home size={16} strokeWidth={1.5} />, "inventory"), path: "/aigo" },
     {
       id: "start-here",
       label: "Start here",

@@ -54,6 +54,7 @@ export interface IsolationEntity {
  * allow-list in `scripts/auditTenantIsolationCoverage.ts`.
  */
 export const tenantIsolationRegistry: IsolationEntity[] = [
+  { name: "aigo", tables: ["aigo_identities", "aigo_records", "aigo_audit"], baseRoute: "/api/v1/aigo", testFile: "aigo.isolation.test.ts" },
   crudEntity("projects", "/api/projects", ["projects"], projectFixture, {
     extractCreatedId: (res) => res.body?.data?.project?.id,
   }),

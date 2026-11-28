@@ -12,6 +12,7 @@ const TODAY_NAV_PATHS: ReadonlyArray<{ path: string; source: string }> = [
   // §1 Main sidebar (17)
   { path: "/start-here", source: "Sidebar: Start here (Home claims it; it redirects to /home)" },
   { path: "/", source: "Sidebar: Dashboard" },
+  { path: "/aigo", source: "Sidebar: AIGO workspace" },
   { path: "/tasks", source: "Sidebar: Tasks" },
   { path: "/framework", source: "Sidebar: Frameworks" },
   { path: "/overview", source: "Sidebar: Use cases" },
@@ -163,7 +164,7 @@ describe("NAV_GROUPS: item map", () => {
       {
         id: "automate",
         heading: undefined,
-        items: ["Home", "Dashboard", "Workflows", "Incidents", "Tasks"],
+        items: ["Home", "Dashboard", "AIGO workspace", "Workflows", "Incidents", "Tasks"],
       },
       {
         id: "record",

@@ -20,6 +20,7 @@ export const NAV_GROUPS: NavGroup[] = [
       // /start-here redirects to /home?tab=get-started in this look.
       { id: "home", label: "Home", icon: "home", path: "/home", matchPrefixes: ["/start-here"] },
       { id: "dashboard", label: "Dashboard", icon: "dashboard", path: "/" },
+      { id: "aigo", label: "AIGO workspace", icon: "inventory", path: "/aigo", matchPrefixes: ["/aigo"] },
       {
         id: "workflows",
         label: "Workflows",

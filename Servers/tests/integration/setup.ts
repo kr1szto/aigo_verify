@@ -35,6 +35,8 @@ jest.mock("bullmq", () => {
       this.name = name;
     }
     add = jest.fn().mockResolvedValue({ id: "mock-job-id" });
+    removeJobScheduler = jest.fn().mockResolvedValue(true);
+    upsertJobScheduler = jest.fn().mockResolvedValue({id:"mock-schedule"});
     obliterate = jest.fn().mockResolvedValue(undefined);
     close = jest.fn().mockResolvedValue(undefined);
     on = jest.fn().mockReturnThis();

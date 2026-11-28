@@ -14,6 +14,9 @@ import { warnIfGatewayKeyMissing } from "../utils/aiGatewayKeyCheck";
 // rule as the API server; runs in the background.
 void warnIfGatewayKeyMissing(logger);
 
+import { createAigoWorker } from "../services/aigo/sources";
+const aigoWorker = createAigoWorker();
+
 const notificationWorker = createNotificationWorker();
 const automationWorker = createAutomationWorker();
 const vendorResearchWorker = createVendorResearchWorker();
@@ -21,7 +24,7 @@ const vendorResearchWorker = createVendorResearchWorker();
 const vrdbWorker = createVrdbWorker(1);
 
 // Add workers here as you add on new workers within the application
-const workers: Worker[] = [notificationWorker, automationWorker, vendorResearchWorker, vrdbWorker];
+const workers: Worker[] = [notificationWorker, automationWorker, vendorResearchWorker, vrdbWorker, aigoWorker];
 
 // Global error handler for all workers
 workers.forEach((worker) => {

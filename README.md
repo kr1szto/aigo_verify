@@ -1,3 +1,5 @@
+> **AIGO adaptation:** This fork adds a permanent-AI-ID registry, editable portfolio/detail workspace, reviewed CSV imports, scheduled API evidence collection, cost allocation, and a separate read-only MCP/chat interface. [AIGO setup, capabilities and limits](docs/aigo/README.md) · [Verified checks](docs/aigo/VERIFICATION.md). The upstream documentation follows.
+
 > [!NOTE]
 > **VerifyWise has a new license.** New releases are licensed under the [VerifyWise Community & Evaluation License (VCEL) 1.1](LICENSE.md), which replaces VCEL 1.0 and the Business Source License 1.1.
 >

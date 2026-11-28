@@ -12998,6 +12998,208 @@ export const v1V1aiDetectionRepositoriesEndpoints: Endpoint[] = [
   },
 ];
 
+// v1: V1/Aigo endpoints
+export const v1V1aigoEndpoints: Endpoint[] = [
+  {
+    method: 'GET',
+    path: '/v1/aigo/portfolio',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'GET',
+    path: '/v1/aigo/entries/{aiId}',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'PATCH',
+    path: '/v1/aigo/entries/{aiId}',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/entries',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/entries/{aiId}/lifecycle',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/imports/preview',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/imports/{id}/commit',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'GET',
+    path: '/v1/aigo/connections',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/connections',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'PATCH',
+    path: '/v1/aigo/connections/{id}',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/connections/{id}/collect',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/mappings',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/mappings/{id}/demo-evidence',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'GET',
+    path: '/v1/aigo/costs',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/costs/snapshots',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/costs/rules',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/chat',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+  {
+    method: 'POST',
+    path: '/v1/aigo/mcp',
+    summary: "Anonymous",
+    requiresAuth: true,
+    responses: [
+      { status: 200, description: "Success" },
+      { status: 500, description: "Internal server error" },
+    ],
+    tag: "v1: V1/Aigo",
+  },
+];
+
 // v1: V1/Change Notices endpoints
 export const v1V1changeNoticesEndpoints: Endpoint[] = [
   {
@@ -14715,6 +14917,7 @@ export const allEndpoints = {
   v1V1aiApps: v1V1aiAppsEndpoints,
   v1V1aiDetection: v1V1aiDetectionEndpoints,
   v1V1aiDetectionRepositories: v1V1aiDetectionRepositoriesEndpoints,
+  v1V1aigo: v1V1aigoEndpoints,
   v1V1changeNotices: v1V1changeNoticesEndpoints,
   v1V1dashboard: v1V1dashboardEndpoints,
   v1V1groups: v1V1groupsEndpoints,

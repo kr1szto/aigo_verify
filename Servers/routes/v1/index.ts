@@ -55,7 +55,9 @@ import readinessRoutes from "./readiness.route";
 import llmKeysRoutes from "./llmKeys.route";
 import tasksRoutes from "./tasks.route";
 
+import aigoRoutes from "./aigo.route";
 const router = express.Router();
+router.use("/aigo", aigoRoutes);
 
 // Machine-ingestion surface: X-API-Key auth handled inside the controller,
 // not JWT. See controllers/shadowAiIngestion.ctrl.ts.

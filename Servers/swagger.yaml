@@ -8070,6 +8070,8 @@ tags:
   -
     name: 'v1: V1/Ai Detection Repositories'
   -
+    name: 'v1: V1/Aigo'
+  -
     name: 'v1: V1/Change Notices'
   -
     name: 'v1: V1/Dashboard'
@@ -30537,6 +30539,256 @@ paths:
       tags:
         - 'v1: V1/Projects'
       operationId: getUseCaseEuAiActWork
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/portfolio:
+    get:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoGetPortfolio
+      security:
+        -
+          bearerAuth: []
+  '/v1/aigo/entries/{aiId}':
+    get:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoGetEntriesAiId
+      security:
+        -
+          bearerAuth: []
+    patch:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPatchEntriesAiId
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/entries:
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostEntries
+      security:
+        -
+          bearerAuth: []
+  '/v1/aigo/entries/{aiId}/lifecycle':
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostEntriesAiIdLifecycle
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/imports/preview:
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostImportsPreview
+      security:
+        -
+          bearerAuth: []
+  '/v1/aigo/imports/{id}/commit':
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostImportsIdCommit
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/connections:
+    get:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoGetConnections
+      security:
+        -
+          bearerAuth: []
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostConnections
+      security:
+        -
+          bearerAuth: []
+  '/v1/aigo/connections/{id}':
+    patch:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPatchConnectionsId
+      security:
+        -
+          bearerAuth: []
+  '/v1/aigo/connections/{id}/collect':
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostConnectionsIdCollect
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/mappings:
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostMappings
+      security:
+        -
+          bearerAuth: []
+  '/v1/aigo/mappings/{id}/demo-evidence':
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostMappingsIdDemoEvidence
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/costs:
+    get:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoGetCosts
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/costs/snapshots:
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostCostsSnapshots
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/costs/rules:
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostCostsRules
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/chat:
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostChat
+      security:
+        -
+          bearerAuth: []
+  /v1/aigo/mcp:
+    post:
+      summary: Anonymous
+      responses:
+        '200':
+          description: Success
+        '500':
+          description: 'Internal server error'
+      tags:
+        - 'v1: V1/Aigo'
+      operationId: aigoPostMcp
       security:
         -
           bearerAuth: []

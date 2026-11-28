@@ -1,0 +1,21 @@
+# Build this fork instead of pulling unmodified upstream images.
+services:
+  backend:
+    image: aigo-verify-backend:local
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: Servers/Dockerfile
+    environment:
+      AIGO_LLM_BASE_URL: ${AIGO_LLM_BASE_URL:-}
+      AIGO_LLM_API_KEY: ${AIGO_LLM_API_KEY:-}
+      AIGO_LLM_MODEL: ${AIGO_LLM_MODEL:-}
+  worker:
+    image: aigo-verify-backend:local
+    pull_policy: never
+  frontend:
+    image: aigo-verify-frontend:local
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: Clients/Dockerfile

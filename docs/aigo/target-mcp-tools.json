@@ -1,0 +1,3544 @@
+{
+  "tools": [
+    {
+      "name": "search_registry",
+      "description": "Search authorized registry entries using filters and pagination. Results are metadata, not legal determinations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "filters": {
+            "type": "object",
+            "properties": {
+              "lifecycle": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "IDEA",
+                    "ASSESSMENT",
+                    "PILOT",
+                    "LIVE",
+                    "PAUSED",
+                    "RETIRED"
+                  ]
+                }
+              },
+              "recordType": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "USE_CASE",
+                    "AI_TOOL"
+                  ]
+                }
+              },
+              "businessArea": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ownerId": {
+                "type": "string"
+              },
+              "internalRisk": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "classification": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "approvalStatus": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "attentionReason": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "includeRetired": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Entry"
+            }
+          },
+          "page": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Page"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sourceReferences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "connectionId": {
+                      "type": "string"
+                    },
+                    "sourceRecordId": {
+                      "type": "string"
+                    },
+                    "snapshotId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastSuccessAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "completeness": {
+                "type": "string",
+                "enum": [
+                  "COMPLETE",
+                  "PARTIAL",
+                  "UNKNOWN"
+                ]
+              },
+              "appliedFilters": {
+                "type": "object",
+                "properties": {
+                  "lifecycle": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "IDEA",
+                        "ASSESSMENT",
+                        "PILOT",
+                        "LIVE",
+                        "PAUSED",
+                        "RETIRED"
+                      ]
+                    }
+                  },
+                  "recordType": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "USE_CASE",
+                        "AI_TOOL"
+                      ]
+                    }
+                  },
+                  "businessArea": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "ownerId": {
+                    "type": "string"
+                  },
+                  "internalRisk": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "classification": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "approvalStatus": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "attentionReason": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "includeRetired": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "generatedAt",
+              "sourceReferences",
+              "completeness"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Warning"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "DEMO",
+              "LIVE"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "page",
+          "provenance",
+          "warnings",
+          "mode"
+        ],
+        "$defs": {
+          "Entry": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "recordType": {
+                "type": "string",
+                "enum": [
+                  "USE_CASE",
+                  "AI_TOOL"
+                ]
+              },
+              "purpose": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 6000
+              },
+              "businessArea": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 120
+              },
+              "lifecycle": {
+                "type": "string",
+                "enum": [
+                  "IDEA",
+                  "ASSESSMENT",
+                  "PILOT",
+                  "LIVE",
+                  "PAUSED",
+                  "RETIRED"
+                ],
+                "default": "IDEA"
+              },
+              "businessOwner": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Owner"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "productOwner": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Owner"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "dataScienceOwner": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Owner"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "vendor": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 200
+              },
+              "dataFlags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "uniqueItems": true
+              },
+              "actionFlags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "uniqueItems": true
+              },
+              "relatedEntryIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Relationship"
+                }
+              },
+              "governance": {
+                "$ref": "#/$defs/Governance"
+              },
+              "evidenceLinks": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/EvidenceLink"
+                }
+              },
+              "warningAcknowledgment": {
+                "type": "object",
+                "properties": {
+                  "accepted": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "accepted",
+                  "reason"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "workspaceId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "aiId": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$",
+                "maxLength": 48
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdBy": {
+                "type": "string"
+              },
+              "updatedBy": {
+                "type": "string"
+              },
+              "retiredAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "retirementReason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "qualityFlags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "workspaceId",
+              "aiId",
+              "name",
+              "recordType",
+              "lifecycle",
+              "revision",
+              "createdAt",
+              "updatedAt"
+            ]
+          },
+          "EvidenceLink": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "ASSESSMENT",
+                  "PRIVACY_SECURITY",
+                  "ARCHITECTURE",
+                  "RUNBOOK",
+                  "REPOSITORY",
+                  "RELEASE",
+                  "MONITORING",
+                  "SUPPLIER",
+                  "OTHER"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "validUntil": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "nextReviewOn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "category",
+              "label",
+              "url"
+            ]
+          },
+          "Governance": {
+            "type": "object",
+            "properties": {
+              "organizationRole": {
+                "type": "string",
+                "enum": [
+                  "UNKNOWN",
+                  "PROVIDER",
+                  "DEPLOYER",
+                  "BOTH",
+                  "OTHER"
+                ]
+              },
+              "roleExplanation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "classification": {
+                "type": "string",
+                "enum": [
+                  "UNASSESSED",
+                  "UNDER_REVIEW",
+                  "OUTSIDE_HIGH_RISK",
+                  "HIGH_RISK",
+                  "PROHIBITED",
+                  "NOT_AI_SYSTEM"
+                ]
+              },
+              "classificationRationale": {
+                "type": "string",
+                "maxLength": 6000
+              },
+              "transparency": {
+                "type": "string",
+                "enum": [
+                  "UNASSESSED",
+                  "UNDER_REVIEW",
+                  "APPLICABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "internalRisk": {
+                "type": "string",
+                "enum": [
+                  "UNASSESSED",
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              },
+              "approvalStatus": {
+                "type": "string",
+                "enum": [
+                  "NOT_REVIEWED",
+                  "UNDER_REVIEW",
+                  "APPROVED",
+                  "APPROVED_WITH_CONDITIONS",
+                  "REJECTED",
+                  "NOT_REQUIRED"
+                ]
+              },
+              "decisionBy": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Owner"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decisionAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "decisionRationale": {
+                "type": "string",
+                "maxLength": 6000
+              },
+              "conditions": {
+                "type": "string",
+                "maxLength": 6000
+              },
+              "validUntil": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "nextReviewOn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "assessmentLinkId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Validate completed decision requirements in REG08 against the merged resulting object. Missing values default to unassessed/not reviewed on creation."
+          },
+          "Owner": {
+            "type": "object",
+            "properties": {
+              "identityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "displayName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "email"
+              },
+              "resolutionStatus": {
+                "type": "string",
+                "enum": [
+                  "RESOLVED",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "displayName",
+              "resolutionStatus"
+            ]
+          },
+          "Page": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "nextCursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "nextCursor",
+              "total"
+            ]
+          },
+          "Relationship": {
+            "type": "object",
+            "properties": {
+              "entryId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "REQUIRED_BY",
+                  "USES_TOOL",
+                  "RELATED_TO"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "entryId",
+              "kind"
+            ]
+          },
+          "Warning": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_ai_record",
+      "description": "Get authoritative registry fields and attention for one permanent AI ID. Use get_evidence for source detail.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "aiId": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "aiId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "entry": {
+                "$ref": "#/$defs/Entry"
+              },
+              "attention": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Attention"
+                }
+              },
+              "evidenceSummary": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "provider": {
+                      "type": "string"
+                    },
+                    "records": {
+                      "type": "integer"
+                    },
+                    "needAttention": {
+                      "type": "integer"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "entry",
+              "attention",
+              "evidenceSummary"
+            ]
+          },
+          "page": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Page"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sourceReferences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "connectionId": {
+                      "type": "string"
+                    },
+                    "sourceRecordId": {
+                      "type": "string"
+                    },
+                    "snapshotId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastSuccessAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "completeness": {
+                "type": "string",
+                "enum": [
+                  "COMPLETE",
+                  "PARTIAL",
+                  "UNKNOWN"
+                ]
+              },
+              "appliedFilters": {
+                "type": "object",
+                "properties": {
+                  "lifecycle": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "IDEA",
+                        "ASSESSMENT",
+                        "PILOT",
+                        "LIVE",
+                        "PAUSED",
+                        "RETIRED"
+                      ]
+                    }
+                  },
+                  "recordType": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "USE_CASE",
+                        "AI_TOOL"
+                      ]
+                    }
+                  },
+                  "businessArea": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "ownerId": {
+                    "type": "string"
+                  },
+                  "internalRisk": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "classification": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "approvalStatus": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "attentionReason": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "includeRetired": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "generatedAt",
+              "sourceReferences",
+              "completeness"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Warning"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "DEMO",
+              "LIVE"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "page",
+          "provenance",
+          "warnings",
+          "mode"
+        ],
+        "$defs": {
+          "Attention": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "entryId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "aiId": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$",
+                "maxLength": 48
+              },
+              "reasonCode": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "CRITICAL",
+                  "HIGH",
+                  "WARNING",
+                  "INFO"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "sourceRecordId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "firstObservedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "targetUrl": {
+                "type": "string",
+                "format": "uri-reference"
+              },
+              "ruleRevision": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "entryId",
+              "aiId",
+              "reasonCode",
+              "severity",
+              "message",
+              "targetUrl"
+            ]
+          },
+          "Entry": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "recordType": {
+                "type": "string",
+                "enum": [
+                  "USE_CASE",
+                  "AI_TOOL"
+                ]
+              },
+              "purpose": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 6000
+              },
+              "businessArea": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 120
+              },
+              "lifecycle": {
+                "type": "string",
+                "enum": [
+                  "IDEA",
+                  "ASSESSMENT",
+                  "PILOT",
+                  "LIVE",
+                  "PAUSED",
+                  "RETIRED"
+                ],
+                "default": "IDEA"
+              },
+              "businessOwner": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Owner"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "productOwner": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Owner"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "dataScienceOwner": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Owner"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "vendor": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 200
+              },
+              "dataFlags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "uniqueItems": true
+              },
+              "actionFlags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "uniqueItems": true
+              },
+              "relatedEntryIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Relationship"
+                }
+              },
+              "governance": {
+                "$ref": "#/$defs/Governance"
+              },
+              "evidenceLinks": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/EvidenceLink"
+                }
+              },
+              "warningAcknowledgment": {
+                "type": "object",
+                "properties": {
+                  "accepted": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "accepted",
+                  "reason"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "workspaceId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "aiId": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$",
+                "maxLength": 48
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "createdBy": {
+                "type": "string"
+              },
+              "updatedBy": {
+                "type": "string"
+              },
+              "retiredAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "retirementReason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "qualityFlags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "workspaceId",
+              "aiId",
+              "name",
+              "recordType",
+              "lifecycle",
+              "revision",
+              "createdAt",
+              "updatedAt"
+            ]
+          },
+          "EvidenceLink": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "ASSESSMENT",
+                  "PRIVACY_SECURITY",
+                  "ARCHITECTURE",
+                  "RUNBOOK",
+                  "REPOSITORY",
+                  "RELEASE",
+                  "MONITORING",
+                  "SUPPLIER",
+                  "OTHER"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "validUntil": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "nextReviewOn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "category",
+              "label",
+              "url"
+            ]
+          },
+          "Governance": {
+            "type": "object",
+            "properties": {
+              "organizationRole": {
+                "type": "string",
+                "enum": [
+                  "UNKNOWN",
+                  "PROVIDER",
+                  "DEPLOYER",
+                  "BOTH",
+                  "OTHER"
+                ]
+              },
+              "roleExplanation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "classification": {
+                "type": "string",
+                "enum": [
+                  "UNASSESSED",
+                  "UNDER_REVIEW",
+                  "OUTSIDE_HIGH_RISK",
+                  "HIGH_RISK",
+                  "PROHIBITED",
+                  "NOT_AI_SYSTEM"
+                ]
+              },
+              "classificationRationale": {
+                "type": "string",
+                "maxLength": 6000
+              },
+              "transparency": {
+                "type": "string",
+                "enum": [
+                  "UNASSESSED",
+                  "UNDER_REVIEW",
+                  "APPLICABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "internalRisk": {
+                "type": "string",
+                "enum": [
+                  "UNASSESSED",
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "CRITICAL"
+                ]
+              },
+              "approvalStatus": {
+                "type": "string",
+                "enum": [
+                  "NOT_REVIEWED",
+                  "UNDER_REVIEW",
+                  "APPROVED",
+                  "APPROVED_WITH_CONDITIONS",
+                  "REJECTED",
+                  "NOT_REQUIRED"
+                ]
+              },
+              "decisionBy": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/Owner"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "decisionAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "decisionRationale": {
+                "type": "string",
+                "maxLength": 6000
+              },
+              "conditions": {
+                "type": "string",
+                "maxLength": 6000
+              },
+              "validUntil": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "nextReviewOn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "assessmentLinkId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Validate completed decision requirements in REG08 against the merged resulting object. Missing values default to unassessed/not reviewed on creation."
+          },
+          "Owner": {
+            "type": "object",
+            "properties": {
+              "identityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "displayName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "email": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "email"
+              },
+              "resolutionStatus": {
+                "type": "string",
+                "enum": [
+                  "RESOLVED",
+                  "UNRESOLVED"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "displayName",
+              "resolutionStatus"
+            ]
+          },
+          "Page": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "nextCursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "nextCursor",
+              "total"
+            ]
+          },
+          "Relationship": {
+            "type": "object",
+            "properties": {
+              "entryId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "REQUIRED_BY",
+                  "USES_TOOL",
+                  "RELATED_TO"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "entryId",
+              "kind"
+            ]
+          },
+          "Warning": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_evidence",
+      "description": "Read collected source evidence with timestamps, source references and retrieval outcomes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "aiId": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "relationType": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "freshness": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Evidence"
+            }
+          },
+          "page": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Page"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sourceReferences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "connectionId": {
+                      "type": "string"
+                    },
+                    "sourceRecordId": {
+                      "type": "string"
+                    },
+                    "snapshotId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastSuccessAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "completeness": {
+                "type": "string",
+                "enum": [
+                  "COMPLETE",
+                  "PARTIAL",
+                  "UNKNOWN"
+                ]
+              },
+              "appliedFilters": {
+                "type": "object",
+                "properties": {
+                  "lifecycle": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "IDEA",
+                        "ASSESSMENT",
+                        "PILOT",
+                        "LIVE",
+                        "PAUSED",
+                        "RETIRED"
+                      ]
+                    }
+                  },
+                  "recordType": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "USE_CASE",
+                        "AI_TOOL"
+                      ]
+                    }
+                  },
+                  "businessArea": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "ownerId": {
+                    "type": "string"
+                  },
+                  "internalRisk": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "classification": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "approvalStatus": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "attentionReason": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "includeRetired": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "generatedAt",
+              "sourceReferences",
+              "completeness"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Warning"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "DEMO",
+              "LIVE"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "page",
+          "provenance",
+          "warnings",
+          "mode"
+        ],
+        "$defs": {
+          "Evidence": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "sourceRecordId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "connectionId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "aiIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$",
+                  "maxLength": 48
+                }
+              },
+              "provider": {
+                "type": "string",
+                "enum": [
+                  "JIRA",
+                  "AZURE_DEVOPS",
+                  "GITHUB",
+                  "GITLAB",
+                  "AZURE_ARM",
+                  "AZURE_MONITOR",
+                  "AZURE_COST",
+                  "CONFLUENCE",
+                  "CUSTOM_API"
+                ]
+              },
+              "relationType": {
+                "type": "string"
+              },
+              "environment": {
+                "type": "string",
+                "enum": [
+                  "DEVELOPMENT",
+                  "TEST",
+                  "PILOT",
+                  "PRODUCTION",
+                  "UNKNOWN"
+                ]
+              },
+              "schemaName": {
+                "type": "string"
+              },
+              "schemaVersion": {
+                "type": "string"
+              },
+              "normalizedData": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Typed provider evidence; schema determined by schemaName and schemaVersion as defined in section 4.4."
+              },
+              "sourceUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "sourceUpdatedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "retrievedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "lastAttemptAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "lastSuccessAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "retrievalOutcome": {
+                "type": "string",
+                "enum": [
+                  "SUCCEEDED",
+                  "FAILED",
+                  "INACCESSIBLE",
+                  "MISSING",
+                  "UNKNOWN"
+                ]
+              },
+              "freshness": {
+                "type": "string",
+                "enum": [
+                  "FRESH",
+                  "STALE",
+                  "NEVER",
+                  "UNVERIFIED",
+                  "INVALID_TIMESTAMP"
+                ]
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "DEMO",
+                  "LIVE"
+                ]
+              },
+              "contentHash": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "sourceRecordId",
+              "schemaName",
+              "schemaVersion",
+              "normalizedData",
+              "retrievedAt",
+              "retrievalOutcome",
+              "freshness",
+              "mode"
+            ]
+          },
+          "Page": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "nextCursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "nextCursor",
+              "total"
+            ]
+          },
+          "Warning": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_portfolio_summary",
+      "description": "Get exhaustive shared portfolio calculations; financial totals require explicit period and reporting scopes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "object",
+            "properties": {
+              "lifecycle": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "IDEA",
+                    "ASSESSMENT",
+                    "PILOT",
+                    "LIVE",
+                    "PAUSED",
+                    "RETIRED"
+                  ]
+                }
+              },
+              "recordType": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "USE_CASE",
+                    "AI_TOOL"
+                  ]
+                }
+              },
+              "businessArea": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ownerId": {
+                "type": "string"
+              },
+              "internalRisk": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "classification": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "approvalStatus": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "attentionReason": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "includeRetired": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "period": {
+            "type": "string"
+          },
+          "scopeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "costBasis": {
+            "type": "string",
+            "enum": [
+              "ACTUAL",
+              "AMORTIZED"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/$defs/Portfolio"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Page"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sourceReferences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "connectionId": {
+                      "type": "string"
+                    },
+                    "sourceRecordId": {
+                      "type": "string"
+                    },
+                    "snapshotId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastSuccessAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "completeness": {
+                "type": "string",
+                "enum": [
+                  "COMPLETE",
+                  "PARTIAL",
+                  "UNKNOWN"
+                ]
+              },
+              "appliedFilters": {
+                "type": "object",
+                "properties": {
+                  "lifecycle": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "IDEA",
+                        "ASSESSMENT",
+                        "PILOT",
+                        "LIVE",
+                        "PAUSED",
+                        "RETIRED"
+                      ]
+                    }
+                  },
+                  "recordType": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "USE_CASE",
+                        "AI_TOOL"
+                      ]
+                    }
+                  },
+                  "businessArea": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "ownerId": {
+                    "type": "string"
+                  },
+                  "internalRisk": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "classification": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "approvalStatus": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "attentionReason": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "includeRetired": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "generatedAt",
+              "sourceReferences",
+              "completeness"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Warning"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "DEMO",
+              "LIVE"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "page",
+          "provenance",
+          "warnings",
+          "mode"
+        ],
+        "$defs": {
+          "MoneyTotal": {
+            "type": "object",
+            "properties": {
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "amount": {
+                "type": "string",
+                "pattern": "^-?\\d+\\.\\d{6}$",
+                "description": "Exact decimal amount; do not convert to binary floating point for financial calculations."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "currency",
+              "amount"
+            ]
+          },
+          "Page": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "nextCursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "nextCursor",
+              "total"
+            ]
+          },
+          "Portfolio": {
+            "type": "object",
+            "properties": {
+              "registeredEntries": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "liveUseCases": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "entriesNeedingAttention": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reasonCounts": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "spend": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/MoneyTotal"
+                },
+                "description": "Scope total for period/scopes, independent of registry filters; includes unmapped and retired-entry charges."
+              },
+              "unmappedSpend": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/MoneyTotal"
+                }
+              },
+              "period": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "scopeIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "costBasis": {
+                "type": "string",
+                "enum": [
+                  "ACTUAL",
+                  "AMORTIZED"
+                ]
+              },
+              "sourceCoverage": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "connectionId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "mappedEntries": {
+                      "type": "integer"
+                    },
+                    "sourceRecords": {
+                      "type": "integer"
+                    },
+                    "staleRecords": {
+                      "type": "integer"
+                    },
+                    "failedRecords": {
+                      "type": "integer"
+                    },
+                    "lastSuccessAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    },
+                    "completeness": {
+                      "type": "string",
+                      "enum": [
+                        "COMPLETE",
+                        "PARTIAL",
+                        "UNKNOWN"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "connectionId",
+                    "mappedEntries",
+                    "sourceRecords",
+                    "completeness"
+                  ]
+                }
+              },
+              "filteredAllocatedSpend": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/MoneyTotal"
+                },
+                "description": "Registry-filtered allocations only; excludes unmapped."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "registeredEntries",
+              "liveUseCases",
+              "entriesNeedingAttention",
+              "reasonCounts",
+              "spend",
+              "unmappedSpend",
+              "sourceCoverage",
+              "filteredAllocatedSpend"
+            ]
+          },
+          "Warning": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_costs",
+      "description": "Read allocations and totals for an explicit period. Never mix currencies or double-count raw shared charges.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "aiId": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$"
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "scopeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "costBasis": {
+            "type": "string",
+            "enum": [
+              "ACTUAL",
+              "AMORTIZED"
+            ],
+            "default": "ACTUAL"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "period"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/CostAllocation"
+            }
+          },
+          "page": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Page"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sourceReferences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "connectionId": {
+                      "type": "string"
+                    },
+                    "sourceRecordId": {
+                      "type": "string"
+                    },
+                    "snapshotId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastSuccessAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "completeness": {
+                "type": "string",
+                "enum": [
+                  "COMPLETE",
+                  "PARTIAL",
+                  "UNKNOWN"
+                ]
+              },
+              "appliedFilters": {
+                "type": "object",
+                "properties": {
+                  "lifecycle": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "IDEA",
+                        "ASSESSMENT",
+                        "PILOT",
+                        "LIVE",
+                        "PAUSED",
+                        "RETIRED"
+                      ]
+                    }
+                  },
+                  "recordType": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "USE_CASE",
+                        "AI_TOOL"
+                      ]
+                    }
+                  },
+                  "businessArea": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "ownerId": {
+                    "type": "string"
+                  },
+                  "internalRisk": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "classification": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "approvalStatus": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "attentionReason": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "includeRetired": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "generatedAt",
+              "sourceReferences",
+              "completeness"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Warning"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "DEMO",
+              "LIVE"
+            ]
+          },
+          "reporting": {
+            "type": "object",
+            "properties": {
+              "period": {
+                "type": "string"
+              },
+              "scopeIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "costBasis": {
+                "type": "string",
+                "enum": [
+                  "ACTUAL",
+                  "AMORTIZED"
+                ]
+              },
+              "totals": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/MoneyTotal"
+                }
+              },
+              "snapshots": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/BillingSnapshot"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "period",
+              "scopeIds",
+              "costBasis",
+              "totals",
+              "snapshots"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "page",
+          "provenance",
+          "warnings",
+          "mode",
+          "reporting"
+        ],
+        "$defs": {
+          "BillingSnapshot": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "revision": {
+                "type": "integer"
+              },
+              "connectionId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "reportingScope": {
+                "type": "string"
+              },
+              "costBasis": {
+                "type": "string",
+                "enum": [
+                  "ACTUAL",
+                  "AMORTIZED"
+                ]
+              },
+              "period": {
+                "type": "string",
+                "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+              },
+              "asOfDate": {
+                "type": "string",
+                "format": "date"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "OPEN",
+                  "CLOSED"
+                ]
+              },
+              "completeness": {
+                "type": "string",
+                "enum": [
+                  "COMPLETE",
+                  "PARTIAL",
+                  "UNKNOWN"
+                ]
+              },
+              "totals": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/MoneyTotal"
+                }
+              },
+              "sourceTotal": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/MoneyTotal"
+                }
+              },
+              "reconciled": {
+                "type": "boolean"
+              },
+              "sourceReference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sourceFingerprint": {
+                "type": "string"
+              },
+              "rowCount": {
+                "type": "integer"
+              },
+              "publishedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "closedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "closedBy": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reportingScopeId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "revision",
+              "connectionId",
+              "reportingScope",
+              "costBasis",
+              "period",
+              "asOfDate",
+              "status",
+              "completeness",
+              "totals",
+              "reconciled",
+              "reportingScopeId"
+            ]
+          },
+          "CostAllocation": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "chargeId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "snapshotId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "entryId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "aiId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "period": {
+                "type": "string",
+                "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+              },
+              "resourceId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "amount": {
+                "type": "string",
+                "pattern": "^-?\\d+\\.\\d{6}$",
+                "description": "Exact decimal amount; do not convert to binary floating point for financial calculations."
+              },
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "attribution": {
+                "type": "string",
+                "enum": [
+                  "DIRECT",
+                  "SHARED",
+                  "UNMAPPED"
+                ]
+              },
+              "reasonCode": {
+                "type": "string"
+              },
+              "ruleVersion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "calculatedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "chargeId",
+              "snapshotId",
+              "period",
+              "amount",
+              "currency",
+              "attribution"
+            ]
+          },
+          "MoneyTotal": {
+            "type": "object",
+            "properties": {
+              "currency": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "amount": {
+                "type": "string",
+                "pattern": "^-?\\d+\\.\\d{6}$",
+                "description": "Exact decimal amount; do not convert to binary floating point for financial calculations."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "currency",
+              "amount"
+            ]
+          },
+          "Page": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "nextCursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "nextCursor",
+              "total"
+            ]
+          },
+          "Warning": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_deployments",
+      "description": "Distinguish last successful deployment from latest attempt. Successful build and registry LIVE are not deployment proof.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "aiId": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "aiId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "aiId": {
+                  "type": "string",
+                  "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$"
+                },
+                "environment": {
+                  "type": "string"
+                },
+                "lastSuccessful": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "snapshotId": {
+                          "type": "string"
+                        },
+                        "deploymentId": {
+                          "type": "string"
+                        },
+                        "artifactVersion": {
+                          "type": "string"
+                        },
+                        "commitSha": {
+                          "type": "string"
+                        },
+                        "deployedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "sourceUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "latestAttempt": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "deploymentId": {
+                          "type": "string"
+                        },
+                        "result": {
+                          "type": "string"
+                        },
+                        "attemptedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "snapshotId": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "verificationStatus": {
+                  "type": "string",
+                  "enum": [
+                    "VERIFIED",
+                    "UNVERIFIED",
+                    "STALE"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "page": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Page"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sourceReferences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "connectionId": {
+                      "type": "string"
+                    },
+                    "sourceRecordId": {
+                      "type": "string"
+                    },
+                    "snapshotId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastSuccessAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "completeness": {
+                "type": "string",
+                "enum": [
+                  "COMPLETE",
+                  "PARTIAL",
+                  "UNKNOWN"
+                ]
+              },
+              "appliedFilters": {
+                "type": "object",
+                "properties": {
+                  "lifecycle": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "IDEA",
+                        "ASSESSMENT",
+                        "PILOT",
+                        "LIVE",
+                        "PAUSED",
+                        "RETIRED"
+                      ]
+                    }
+                  },
+                  "recordType": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "USE_CASE",
+                        "AI_TOOL"
+                      ]
+                    }
+                  },
+                  "businessArea": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "ownerId": {
+                    "type": "string"
+                  },
+                  "internalRisk": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "classification": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "approvalStatus": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "attentionReason": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "includeRetired": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "generatedAt",
+              "sourceReferences",
+              "completeness"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Warning"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "DEMO",
+              "LIVE"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "page",
+          "provenance",
+          "warnings",
+          "mode"
+        ],
+        "$defs": {
+          "Page": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "nextCursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "nextCursor",
+              "total"
+            ]
+          },
+          "Warning": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_attention_items",
+      "description": "Read deterministic attention reasons and unique affected-entry count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "filters": {
+            "type": "object",
+            "properties": {
+              "lifecycle": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "IDEA",
+                    "ASSESSMENT",
+                    "PILOT",
+                    "LIVE",
+                    "PAUSED",
+                    "RETIRED"
+                  ]
+                }
+              },
+              "recordType": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "USE_CASE",
+                    "AI_TOOL"
+                  ]
+                }
+              },
+              "businessArea": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ownerId": {
+                "type": "string"
+              },
+              "internalRisk": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "classification": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "approvalStatus": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "attentionReason": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "includeRetired": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "severity": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Attention"
+            }
+          },
+          "page": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Page"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "generatedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sourceReferences": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "connectionId": {
+                      "type": "string"
+                    },
+                    "sourceRecordId": {
+                      "type": "string"
+                    },
+                    "snapshotId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "sourceUrl": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lastSuccessAt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "completeness": {
+                "type": "string",
+                "enum": [
+                  "COMPLETE",
+                  "PARTIAL",
+                  "UNKNOWN"
+                ]
+              },
+              "appliedFilters": {
+                "type": "object",
+                "properties": {
+                  "lifecycle": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "IDEA",
+                        "ASSESSMENT",
+                        "PILOT",
+                        "LIVE",
+                        "PAUSED",
+                        "RETIRED"
+                      ]
+                    }
+                  },
+                  "recordType": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "USE_CASE",
+                        "AI_TOOL"
+                      ]
+                    }
+                  },
+                  "businessArea": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "ownerId": {
+                    "type": "string"
+                  },
+                  "internalRisk": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "classification": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "approvalStatus": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "attentionReason": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "includeRetired": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "additionalProperties": false
+              },
+              "uniqueEntryCount": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "generatedAt",
+              "sourceReferences",
+              "completeness",
+              "uniqueEntryCount"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Warning"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "DEMO",
+              "LIVE"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "data",
+          "page",
+          "provenance",
+          "warnings",
+          "mode"
+        ],
+        "$defs": {
+          "Attention": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "entryId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "aiId": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9._-]{0,47}$",
+                "maxLength": 48
+              },
+              "reasonCode": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "CRITICAL",
+                  "HIGH",
+                  "WARNING",
+                  "INFO"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "sourceRecordId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "firstObservedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "targetUrl": {
+                "type": "string",
+                "format": "uri-reference"
+              },
+              "ruleRevision": {
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "entryId",
+              "aiId",
+              "reasonCode",
+              "severity",
+              "message",
+              "targetUrl"
+            ]
+          },
+          "Page": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "nextCursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "limit",
+              "nextCursor",
+              "total"
+            ]
+          },
+          "Warning": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "entityId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
