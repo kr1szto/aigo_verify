@@ -1,4 +1,21 @@
-# AIGO on VerifyWise
+# AIGO documentation: Core proposal branch
+
+**Branch status:** `proposal/aigo-core` contains the [AIGO Core proposal](AIGO_CORE_PROPOSAL.md), including configurable registry columns and a CSV mapping wizard. The source code inherited from `feature/aigo-workspace` remains the full VerifyWise-based application. The setup and capability descriptions below refer to that inherited implementation.
+
+## Implemented and proposed capabilities
+
+| Capability | Current inherited implementation | AIGO Core requirement |
+| --- | --- | --- |
+| Registry entry editing | Detail form and API, revision checks and audit | Also edit allowed values inline in the portfolio. |
+| Registry columns | Fixed field definitions and table columns | Typed custom fields; rename labels, reorder/show/hide, archive/restore; preserve values by field ID. |
+| CSV import | Header aliases, API-supplied mapping, staged preview and atomic commit | Visual CSV-to-field mapping wizard; create custom fields, ignore columns and save reusable profiles. |
+| Cross-tool identity | Permanent AI IDs and reviewed source-object mappings | Retained. |
+| Evidence, costs and agent access | Bounded API collectors, cost attribution, read-only MCP and configurable chat | Retained in the four-screen Core product. |
+| Supporting platform | VerifyWise frontend/backend, PostgreSQL, Redis and worker; original optional services | One application codebase and PostgreSQL, with durable database-backed collection jobs. |
+
+The configurable-column and CSV-mapping requirements are detailed in [the proposal](AIGO_CORE_PROPOSAL.md#configurable-portfolio-registry-and-csv-mapping). They have not been implemented by this documentation change.
+
+## Inherited application
 
 This fork retains VerifyWise as the authoritative governance application and adds an AIGO operational workspace at `/aigo`. SharePoint is an initial CSV export source only. Registry changes thereafter are stored in PostgreSQL. External collectors never update upstream tools or overwrite registry decisions.
 
@@ -8,7 +25,7 @@ Use a supported Node version from `Servers/package.json` (tested with 24.22.1), 
 
 In `Servers`, run `npm run build`, `npm run migrate-db`, then `node dist/index.js`. Run `node dist/jobs/worker.js` in another terminal; scheduled retrieval requires this worker and Redis. In `Clients`, run `npm run dev:vite`; its `/api` proxy defaults to port 3000. `VITE_API_PROXY_TARGET` overrides the backend origin and `VITE_APP_PORT` changes the client port. This avoids the upstream `npm run dev` command's optional system nginx process.
 
-The current local evaluation uses API port 3200, UI port 5174, PostgreSQL 55432 and Redis 56379. Credentials are in the ignored `.local/login.txt`; no credentials are committed. Run `node scripts/aigo-demo.cjs` from `Servers` after building/bootstrap to seed five editable demo entries, evidence, mappings and closed-month EUR billing. This is explicit, idempotent and disabled in production. Demo records use `AI-DEMO-*` IDs so they remain distinguishable from live entries.
+A previous local verification used API port 3200, UI port 5174, PostgreSQL 55432 and Redis 56379. Those values are optional local examples. Local installations, running services, databases and generated credentials were subsequently removed; configure a fresh environment before running. No login credentials or installed dependencies are committed or bundled. Run `node scripts/aigo-demo.cjs` from `Servers` after building/bootstrap to seed five editable demo entries, evidence, mappings and closed-month EUR billing. This is explicit, idempotent and disabled in production. Demo records use `AI-DEMO-*` IDs so they remain distinguishable from live entries.
 
 For containers, use the original stack with the fork-build override: `docker compose -f docker-compose.yml -f docker-compose.aigo.yml up --build`. Configure the original root environment template first. This builds the changed backend, frontend and worker rather than downloading unmodified upstream images. Container execution has not been validated on this workstation because Docker is unavailable.
 
