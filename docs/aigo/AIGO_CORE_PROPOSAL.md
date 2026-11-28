@@ -14,6 +14,26 @@ Keep all eight agreed requirements. Reduce the number of screens, services, conf
 
 Give the AIGO one place to maintain the organization's AI registry, see delivery/evidence/cost information gathered from existing tools, identify missing information, and ask questions about the portfolio. Existing teams continue doing their delivery, documentation and approval work in their established systems.
 
+## Confirmed brainstorming decision: registry entities
+
+The product owner agreed to one registry with three distinct record types and relationships between them. Each use case, AI tool and shared AI service receives its own permanent AI ID. This confirms the entity model; it does not approve all remaining implementation choices in this proposal.
+
+| Record type | Meaning | Example |
+| --- | --- | --- |
+| AI use case | A specific business application of AI with a purpose and accountable owner. | Claims document assistant. |
+| AI tool | A reusable AI product made available for organizational use. | Developer coding assistant. |
+| Shared AI service | A reusable technical capability supporting multiple tools or use cases. | Shared model endpoint or retrieval service. |
+
+External Jira issues, Git repositories, Confluence pages and Azure resources retain their native IDs and are mapped to registry entities. They do not automatically become additional AI registry records.
+
+The following are proposed consequences to validate during the remaining brainstorming:
+
+- Provide saved views for each record type and show portfolio counts by type, so a use case, its tool and its supporting service are not presented as three independent use cases.
+- Model typed relationships such as a use case using a tool/service, and a tool using a shared service. Show both dependencies and dependants in detail views. Several use cases may reference the same tool or service.
+- Share essential fields across all record types; offer additional field groups appropriate to each type. Record-type-specific views do not create separate copies of the data.
+- Keep approval, ownership and risk decisions on the entity to which they apply. Approval of a tool does not automatically approve every use case using it.
+- Preserve original charges and explicit allocations when displaying shared-service costs across dependent entities. A relationship must not duplicate a charge in portfolio totals.
+
 ## Four main screens
 
 | Screen | What the AIGO can do |
