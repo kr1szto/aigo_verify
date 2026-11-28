@@ -1,4 +1,22 @@
-> **AIGO adaptation:** This fork adds a permanent-AI-ID registry, editable portfolio/detail workspace, reviewed CSV imports, scheduled API evidence collection, cost allocation, and a separate read-only MCP/chat interface. [AIGO setup, capabilities and limits](docs/aigo/README.md) · [Verified checks](docs/aigo/VERIFICATION.md). The upstream documentation follows.
+<!-- AIGO-README-START -->
+# AIGO: AI registry and portfolio oversight
+
+AIGO maintains the AI registry, joins external evidence through permanent AI IDs, and provides portfolio/detail oversight and read-only MCP/chat access. SharePoint supplies the initial CSV only; the application owns subsequent registry changes.
+
+| Branch | Purpose | Status |
+| --- | --- | --- |
+| [`develop`](https://github.com/kr1szto/aigo_verify/tree/develop) | Repository landing point and VerifyWise baseline | Contains branch navigation; AIGO application changes are on the branches below. |
+| [`feature/aigo-workspace`](https://github.com/kr1szto/aigo_verify/tree/feature/aigo-workspace) | AIGO integrated with the full VerifyWise application | Implementation available; live-provider/model and production validation remain. |
+| [`proposal/aigo-core`](https://github.com/kr1szto/aigo_verify/tree/proposal/aigo-core) | Smaller AIGO product and architecture, including configurable columns and CSV mapping | Proposal documented; branch inherits the full implementation and has not removed its modules. |
+
+**This branch: implemented AIGO workspace on VerifyWise.** Registry/detail editing, reviewed CSV imports, source collectors, cost attribution and read-only MCP/chat are implemented here. Configurable custom columns, inline portfolio editing and the visual CSV mapping wizard are proposed in [AIGO Core](https://github.com/kr1szto/aigo_verify/blob/proposal/aigo-core/docs/aigo/AIGO_CORE_PROPOSAL.md).
+
+- [AIGO documentation and implementation status](docs/aigo/README.md)
+- [Full implementation setup](https://github.com/kr1szto/aigo_verify/blob/feature/aigo-workspace/docs/aigo/README.md)
+- [Observed verification](docs/aigo/VERIFICATION.md)
+
+Upstream VerifyWise documentation and license information follow.
+<!-- AIGO-README-END -->
 
 > [!NOTE]
 > **VerifyWise has a new license.** New releases are licensed under the [VerifyWise Community & Evaluation License (VCEL) 1.1](LICENSE.md), which replaces VCEL 1.0 and the Business Source License 1.1.

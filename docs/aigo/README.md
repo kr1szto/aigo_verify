@@ -1,4 +1,15 @@
-# AIGO on VerifyWise
+# AIGO on VerifyWise: implementation branch
+
+**Branch:** `feature/aigo-workspace`. For the smaller product design, see [the AIGO Core proposal](https://github.com/kr1szto/aigo_verify/blob/proposal/aigo-core/docs/aigo/AIGO_CORE_PROPOSAL.md). This branch implements the VerifyWise-based workspace; it does not implement Core's configurable custom columns, inline portfolio editing or visual CSV mapping wizard.
+
+## Registry configuration status
+
+| Capability | Implemented here | Proposed in AIGO Core |
+| --- | --- | --- |
+| Edit registry values | Detail form and API with validation, revision checks and audit. | Add inline portfolio cell editing. |
+| Change registry columns | Fixed schema/table fields. | Typed custom fields, label changes, order/visibility and archive/restore. |
+| Map CSV headers | Known aliases and explicit `mapping` object through the import API. | Visual source-header-to-registry-field mapping, new custom fields, ignore option and reusable profiles. |
+| Review import changes | Staged preview, revision recheck and atomic/idempotent commit. | Include field-schema additions, value/date policies and schema-version checks. |
 
 This fork retains VerifyWise as the authoritative governance application and adds an AIGO operational workspace at `/aigo`. SharePoint is an initial CSV export source only. Registry changes thereafter are stored in PostgreSQL. External collectors never update upstream tools or overwrite registry decisions.
 
@@ -8,7 +19,7 @@ Use a supported Node version from `Servers/package.json` (tested with 24.22.1), 
 
 In `Servers`, run `npm run build`, `npm run migrate-db`, then `node dist/index.js`. Run `node dist/jobs/worker.js` in another terminal; scheduled retrieval requires this worker and Redis. In `Clients`, run `npm run dev:vite`; its `/api` proxy defaults to port 3000. `VITE_API_PROXY_TARGET` overrides the backend origin and `VITE_APP_PORT` changes the client port. This avoids the upstream `npm run dev` command's optional system nginx process.
 
-The current local evaluation uses API port 3200, UI port 5174, PostgreSQL 55432 and Redis 56379. Credentials are in the ignored `.local/login.txt`; no credentials are committed. Run `node scripts/aigo-demo.cjs` from `Servers` after building/bootstrap to seed five editable demo entries, evidence, mappings and closed-month EUR billing. This is explicit, idempotent and disabled in production. Demo records use `AI-DEMO-*` IDs so they remain distinguishable from live entries.
+A previous local verification used API port 3200, UI port 5174, PostgreSQL 55432 and Redis 56379. These are optional examples. Local installations, services, databases and generated credentials were subsequently removed. Configure a fresh environment before running; dependencies and login credentials are not bundled. Run `node scripts/aigo-demo.cjs` from `Servers` after building/bootstrap to seed five editable demo entries, evidence, mappings and closed-month EUR billing. This is explicit, idempotent and disabled in production. Demo records use `AI-DEMO-*` IDs so they remain distinguishable from live entries.
 
 For containers, use the original stack with the fork-build override: `docker compose -f docker-compose.yml -f docker-compose.aigo.yml up --build`. Configure the original root environment template first. This builds the changed backend, frontend and worker rather than downloading unmodified upstream images. Container execution has not been validated on this workstation because Docker is unavailable.
 
