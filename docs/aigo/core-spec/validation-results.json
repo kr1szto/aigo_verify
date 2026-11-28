@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "normativeRequirements": 286,
+  "acceptanceScenarioDesigns": 61,
+  "rfpItems": 62,
+  "traceRows": 74,
+  "apiPaths": 122,
+  "apiOperations": 165,
+  "schemas": 239,
+  "dictionaryEntities": 42,
+  "mcpTools": 11,
+  "mechanicalAssertions": 5117,
+  "limitations": [
+    "No implementation, provider, identity, security, load or recovery tests were run.",
+    "Fixture checking implements only the schema vocabulary used by these examples; it is not full JSON Schema/OpenAPI certification.",
+    "Traceability is a requirements/design navigation aid, not proof that every assertion has an implemented test."
+  ]
+}

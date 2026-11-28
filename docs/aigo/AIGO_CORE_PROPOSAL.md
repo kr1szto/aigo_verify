@@ -1,5 +1,7 @@
 # AIGO Core: stripped-down product proposal
 
+**Superseded where inconsistent:** The [complete functional specification](core-spec/README.md) is the authoritative target for the RFP and later discussion. Its full operational/FinOps scope and explicit Dataverse-versus-PostgreSQL architecture decision replace this proposal's conflicting exclusions and assumptions. This document is retained as proposal history.
+
 Status: proposed scope and architecture, not an implemented stripped-down application.
 Date: 28 November 2026
 Starting point: the AIGO implementation on `feature/aigo-workspace` (commit `1c105ac50`).

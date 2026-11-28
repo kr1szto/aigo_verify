@@ -1,0 +1,118 @@
+{
+  "notice": "Editable detail-view examples; no provider collection or runtime health assertion. Finance and forecast examples are separate files. Empty partial access is unknown, not no access.",
+  "aiId": "AI-042",
+  "deployments": [
+    {
+      "id": "68a4452d-c4a6-5deb-b66b-74496d8e116d",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "aiId": "AI-042",
+      "environment": "DEV",
+      "mode": "AZURE",
+      "declaredName": "Claims assistant DEV",
+      "declaredVersion": "2.1-demo",
+      "observedState": "DEPLOYED",
+      "configurationHash": null,
+      "region": "approved-region-pending",
+      "endpointReferences": [
+        "https://aigo.example.org/demo/dev"
+      ],
+      "provenance": []
+    },
+    {
+      "id": "690638ff-d246-5529-8277-850e3c387716",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "aiId": "AI-042",
+      "environment": "TEST",
+      "mode": "AZURE",
+      "declaredName": "Claims assistant TEST",
+      "declaredVersion": null,
+      "observedState": "DEPLOYED",
+      "configurationHash": null,
+      "region": "approved-region-pending",
+      "endpointReferences": [
+        "https://aigo.example.org/demo/test"
+      ],
+      "provenance": []
+    },
+    {
+      "id": "42a978cc-ce7d-5cdb-a4ad-590deab1e3d5",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "aiId": "AI-042",
+      "environment": "PROD",
+      "mode": "AZURE",
+      "declaredName": "Claims assistant PROD",
+      "declaredVersion": "2.0-demo",
+      "observedState": "DEPLOYED",
+      "configurationHash": null,
+      "region": "approved-region-pending",
+      "endpointReferences": [
+        "https://aigo.example.org/demo/prod"
+      ],
+      "provenance": []
+    }
+  ],
+  "access": {
+    "id": "9ceb7ee9-8ded-58ce-af98-0d598b3843c2",
+    "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+    "revision": 1,
+    "aiId": "AI-042",
+    "reportState": "PARTIAL",
+    "coverage": {
+      "status": "PARTIAL",
+      "dimensions": {
+        "CONTROL_PLANE": "COMPLETE",
+        "PIM": "PARTIAL",
+        "DATA_PLANE": "UNAVAILABLE"
+      },
+      "reasonCodes": [
+        "DEMO_DATA_ONLY",
+        "DATA_PLANE_NOT_QUALIFIED"
+      ],
+      "verifiedAt": null
+    },
+    "entitlements": [],
+    "observedAt": "2026-11-28T09:00:00Z",
+    "sourceLinks": [
+      "https://aigo.example.org/demo/access"
+    ]
+  },
+  "operations": {
+    "id": "80efb330-1f1f-52c1-926f-cca152da3316",
+    "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+    "revision": 1,
+    "aiId": "AI-042",
+    "environment": "PROD",
+    "from": "2026-11-27T09:00:00Z",
+    "to": "2026-11-28T09:00:00Z",
+    "health": "UNKNOWN",
+    "metrics": [],
+    "logLinks": [
+      {
+        "label": "Illustrative scoped operational query",
+        "uri": "https://aigo.example.org/demo/logs?aiId=AI-042&environment=PROD",
+        "sourceSystem": "DEMO"
+      }
+    ],
+    "provenance": []
+  },
+  "evidence": [
+    {
+      "id": "e4ce9680-9864-5f07-8768-e0be3e133f80",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "aiId": "AI-042",
+      "deploymentId": "42a978cc-ce7d-5cdb-a4ad-590deab1e3d5",
+      "category": "RELEASE",
+      "title": "Illustrative release evidence",
+      "sourceSystem": "DEMO",
+      "sourceRecordId": "demo-run-42",
+      "canonicalUri": "https://aigo.example.org/demo/pipeline/42",
+      "sourceVersion": "2.0-demo",
+      "availability": "UNVERIFIED",
+      "classification": "INTERNAL"
+    }
+  ]
+}

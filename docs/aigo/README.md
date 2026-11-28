@@ -1,5 +1,7 @@
 # AIGO documentation: Core proposal branch
 
+**Complete target specification:** [AIGO Core functional specification package](core-spec/README.md) now defines the RFP-based target, including all eight oversight capabilities, Dataverse baseline/approved PostgreSQL alternative, configurable registry/import, APIs and read-only MCP/chat. It supersedes conflicting scope/architecture assumptions in the earlier Core proposal. The implementation descriptions below remain historical/current-code documentation, not proof that the target is implemented.
+
 **Branch status:** `proposal/aigo-core` contains the [AIGO Core proposal](AIGO_CORE_PROPOSAL.md), including configurable registry columns and a CSV mapping wizard. The source code inherited from `feature/aigo-workspace` remains the full VerifyWise-based application. The setup and capability descriptions below refer to that inherited implementation.
 
 ## Implemented and proposed capabilities

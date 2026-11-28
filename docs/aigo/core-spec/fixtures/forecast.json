@@ -1,0 +1,55 @@
+{
+  "scenarioInput": {
+    "aiId": "AI-042",
+    "period": "2026-11",
+    "scenario": "EXPECTED",
+    "basis": "ACTUAL",
+    "currency": "EUR",
+    "volumeMode": "EXPLICIT",
+    "workloadUnit": "document",
+    "workloadUnits": "10000",
+    "components": [
+      {
+        "name": "Illustrative model usage",
+        "kind": "TOKENS",
+        "currency": "EUR",
+        "pricingSource": "Illustrative design fixture, not vendor pricing",
+        "pricingAsOf": "2026-11-01",
+        "estimated": true,
+        "inputTokensPerUnit": "1000",
+        "outputTokensPerUnit": "500",
+        "inputPricePerMillion": "2",
+        "outputPricePerMillion": "6"
+      },
+      {
+        "name": "Illustrative fixed compute",
+        "kind": "FIXED",
+        "quantity": "1",
+        "unit": "month",
+        "unitPrice": "100",
+        "currency": "EUR",
+        "pricingSource": "Illustrative design fixture",
+        "pricingAsOf": "2026-11-01",
+        "estimated": true
+      }
+    ],
+    "assumptions": [
+      {
+        "name": "Purpose",
+        "value": "Illustrative scenario; all prices and volumes editable"
+      }
+    ],
+    "reason": "Prepare a design example"
+  },
+  "expectedByVolume": {
+    "5000": "125.000000",
+    "10000": "150.000000",
+    "20000": "200.000000"
+  },
+  "mtdExample": {
+    "actualToDate": "40.000000",
+    "fullPeriodForecast": "150.000000",
+    "remainingForecast": "110.000000",
+    "includesMtd": true
+  }
+}

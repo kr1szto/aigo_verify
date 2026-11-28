@@ -1,0 +1,536 @@
+{
+  "notice": "Illustrative editable data. Identities are fictional, no live facts asserted. Pass entity arrays to the corresponding adapters; this wrapper is not an API response.",
+  "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+  "fields": [
+    {
+      "id": "39920c61-0140-5da4-9d4d-baee89379c06",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "label": "AI ID",
+      "type": "TEXT",
+      "applicableRecordTypes": [
+        "AI_SYSTEM",
+        "AI_TOOL",
+        "SHARED_AI_SERVICE"
+      ],
+      "requiredAtPhases": [
+        "DEFINE"
+      ],
+      "defaultVisible": true,
+      "system": true,
+      "archived": false,
+      "sourceKind": "REGISTRY",
+      "semanticKey": "aiId"
+    },
+    {
+      "id": "abb7f42c-1803-511f-931c-421a02e9c402",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "label": "Name",
+      "type": "TEXT",
+      "applicableRecordTypes": [
+        "AI_SYSTEM",
+        "AI_TOOL",
+        "SHARED_AI_SERVICE"
+      ],
+      "requiredAtPhases": [
+        "DEFINE"
+      ],
+      "defaultVisible": true,
+      "system": true,
+      "archived": false,
+      "sourceKind": "REGISTRY",
+      "semanticKey": "name"
+    },
+    {
+      "id": "2326e246-3083-5da5-bb52-830e466ccbc6",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "label": "Purpose",
+      "type": "LONG_TEXT",
+      "applicableRecordTypes": [
+        "AI_SYSTEM",
+        "AI_TOOL",
+        "SHARED_AI_SERVICE"
+      ],
+      "requiredAtPhases": [
+        "DEFINE"
+      ],
+      "defaultVisible": true,
+      "system": true,
+      "archived": false,
+      "sourceKind": "REGISTRY",
+      "semanticKey": "purpose"
+    },
+    {
+      "id": "8f758fe2-4130-583c-ad8d-a70eab8d1cf3",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "label": "Business owner",
+      "type": "TEXT",
+      "applicableRecordTypes": [
+        "AI_SYSTEM",
+        "AI_TOOL",
+        "SHARED_AI_SERVICE"
+      ],
+      "requiredAtPhases": [
+        "DEFINE"
+      ],
+      "defaultVisible": true,
+      "system": true,
+      "archived": false,
+      "sourceKind": "REGISTRY",
+      "semanticKey": "ownership.business"
+    },
+    {
+      "id": "28475e8d-61b8-5ce4-ba6c-7a349b74d9d0",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "label": "Product owner",
+      "type": "TEXT",
+      "applicableRecordTypes": [
+        "AI_SYSTEM",
+        "AI_TOOL",
+        "SHARED_AI_SERVICE"
+      ],
+      "requiredAtPhases": [
+        "DEFINE"
+      ],
+      "defaultVisible": true,
+      "system": true,
+      "archived": false,
+      "sourceKind": "REGISTRY",
+      "semanticKey": "ownership.product"
+    },
+    {
+      "id": "46515b46-0745-5255-ad57-e11049fb781f",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "label": "Technical owner",
+      "type": "TEXT",
+      "applicableRecordTypes": [
+        "AI_SYSTEM",
+        "AI_TOOL",
+        "SHARED_AI_SERVICE"
+      ],
+      "requiredAtPhases": [
+        "DEFINE"
+      ],
+      "defaultVisible": true,
+      "system": true,
+      "archived": false,
+      "sourceKind": "REGISTRY",
+      "semanticKey": "ownership.technical"
+    },
+    {
+      "id": "afea28cf-9851-5e9d-a6b1-25bc089f9596",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "label": "Business area",
+      "type": "TEXT",
+      "applicableRecordTypes": [
+        "AI_SYSTEM",
+        "AI_TOOL",
+        "SHARED_AI_SERVICE"
+      ],
+      "requiredAtPhases": [
+        "DEFINE"
+      ],
+      "defaultVisible": true,
+      "system": true,
+      "archived": false,
+      "sourceKind": "REGISTRY",
+      "semanticKey": "businessArea"
+    },
+    {
+      "id": "45d80efd-b0fe-573c-8421-b0b7903e0cf9",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "label": "Record type",
+      "type": "SINGLE_CHOICE",
+      "applicableRecordTypes": [
+        "AI_SYSTEM",
+        "AI_TOOL",
+        "SHARED_AI_SERVICE"
+      ],
+      "requiredAtPhases": [
+        "DEFINE"
+      ],
+      "defaultVisible": true,
+      "system": true,
+      "archived": false,
+      "sourceKind": "REGISTRY",
+      "semanticKey": "recordType"
+    },
+    {
+      "id": "15a275ab-3dc3-586c-917e-c3567410a655",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "label": "Impact score",
+      "type": "INTEGER",
+      "applicableRecordTypes": [
+        "AI_SYSTEM",
+        "AI_TOOL",
+        "SHARED_AI_SERVICE"
+      ],
+      "requiredAtPhases": [],
+      "defaultVisible": true,
+      "system": false,
+      "archived": false,
+      "sourceKind": "REGISTRY",
+      "semanticKey": null,
+      "validation": {
+        "minimum": "0",
+        "maximum": "100"
+      }
+    }
+  ],
+  "principals": [
+    {
+      "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+      "objectId": "059c8f87-a9b4-5a28-981c-860a710764b1",
+      "kind": "USER",
+      "displayName": "Business Example",
+      "resolution": "RESOLVED",
+      "originalLabel": "business@example.org",
+      "validatedAt": "2026-11-28T09:00:00Z"
+    },
+    {
+      "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+      "objectId": "04d734df-7041-5dcd-972b-83f33eba6e6a",
+      "kind": "USER",
+      "displayName": "Product Example",
+      "resolution": "RESOLVED",
+      "originalLabel": "product@example.org",
+      "validatedAt": "2026-11-28T09:00:00Z"
+    },
+    {
+      "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+      "objectId": "acec9f5f-7f9d-5623-a701-8c90d0ac4226",
+      "kind": "USER",
+      "displayName": "Technical Example",
+      "resolution": "RESOLVED",
+      "originalLabel": "technical@example.org",
+      "validatedAt": "2026-11-28T09:00:00Z"
+    }
+  ],
+  "records": [
+    {
+      "id": "6500e9ce-eb99-5680-87f7-b6e080a8993b",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "aiId": "AI-042",
+      "recordType": "AI_SYSTEM",
+      "name": "Claims assistant",
+      "purpose": "Illustrative claims assistant for governance design validation.",
+      "businessArea": "Claims",
+      "phase": "DEFINE",
+      "paused": false,
+      "ownership": [
+        {
+          "id": "622992c0-2d83-530d-9cd1-38bb9ef2dc84",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-042",
+          "role": "BUSINESS",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "059c8f87-a9b4-5a28-981c-860a710764b1",
+            "kind": "USER",
+            "displayName": "Business Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "business@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        },
+        {
+          "id": "c7c16214-7dc6-589f-8ce8-effa5125d06f",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-042",
+          "role": "PRODUCT",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "04d734df-7041-5dcd-972b-83f33eba6e6a",
+            "kind": "USER",
+            "displayName": "Product Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "product@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        },
+        {
+          "id": "b9d080fa-b885-569b-964f-20e78a174a44",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-042",
+          "role": "TECHNICAL",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "acec9f5f-7f9d-5623-a701-8c90d0ac4226",
+            "kind": "USER",
+            "displayName": "Technical Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "technical@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        }
+      ],
+      "customValues": {
+        "15a275ab-3dc3-586c-917e-c3567410a655": 80
+      },
+      "publicationId": "e97e2beb-5ed0-5457-b4cc-95f77552c6a2"
+    },
+    {
+      "id": "607d6237-dd77-5717-8213-e252c627de4a",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "aiId": "AI-043",
+      "recordType": "AI_SYSTEM",
+      "name": "Contact centre copilot",
+      "purpose": "Illustrative contact centre copilot for governance design validation.",
+      "businessArea": "Contact centre",
+      "phase": "DEFINE",
+      "paused": false,
+      "ownership": [
+        {
+          "id": "b7035024-7809-5954-bf5f-638679743139",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-043",
+          "role": "BUSINESS",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "059c8f87-a9b4-5a28-981c-860a710764b1",
+            "kind": "USER",
+            "displayName": "Business Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "business@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        },
+        {
+          "id": "346c1881-f889-5eae-b9cc-aa5a87b1dd14",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-043",
+          "role": "PRODUCT",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "04d734df-7041-5dcd-972b-83f33eba6e6a",
+            "kind": "USER",
+            "displayName": "Product Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "product@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        },
+        {
+          "id": "d5b9b4ef-2ddb-5a8e-8b5e-8de97e5b1c02",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-043",
+          "role": "TECHNICAL",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "acec9f5f-7f9d-5623-a701-8c90d0ac4226",
+            "kind": "USER",
+            "displayName": "Technical Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "technical@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        }
+      ],
+      "customValues": {
+        "15a275ab-3dc3-586c-917e-c3567410a655": 60
+      },
+      "publicationId": "e97e2beb-5ed0-5457-b4cc-95f77552c6a2"
+    },
+    {
+      "id": "61ca6488-b975-5ed4-9101-9ae8158f9093",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "aiId": "AI-120",
+      "recordType": "AI_TOOL",
+      "name": "Document extraction tool",
+      "purpose": "Illustrative document extraction tool for governance design validation.",
+      "businessArea": "Shared tooling",
+      "phase": "DEFINE",
+      "paused": false,
+      "ownership": [
+        {
+          "id": "23a20e38-caba-5981-9e3e-1c0e40dd0460",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-120",
+          "role": "BUSINESS",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "059c8f87-a9b4-5a28-981c-860a710764b1",
+            "kind": "USER",
+            "displayName": "Business Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "business@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        },
+        {
+          "id": "b9d91063-0364-5d89-8982-362754962630",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-120",
+          "role": "PRODUCT",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "04d734df-7041-5dcd-972b-83f33eba6e6a",
+            "kind": "USER",
+            "displayName": "Product Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "product@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        },
+        {
+          "id": "74077160-620e-5136-a01b-76c82040160d",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-120",
+          "role": "TECHNICAL",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "acec9f5f-7f9d-5623-a701-8c90d0ac4226",
+            "kind": "USER",
+            "displayName": "Technical Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "technical@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        }
+      ],
+      "customValues": {
+        "15a275ab-3dc3-586c-917e-c3567410a655": 50
+      },
+      "publicationId": "e97e2beb-5ed0-5457-b4cc-95f77552c6a2"
+    },
+    {
+      "id": "ae3ced46-1c7c-54ae-b2a2-02b421135ba9",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "aiId": "AI-201",
+      "recordType": "SHARED_AI_SERVICE",
+      "name": "Shared model endpoint",
+      "purpose": "Illustrative shared model endpoint for governance design validation.",
+      "businessArea": "AI platform",
+      "phase": "DEFINE",
+      "paused": false,
+      "ownership": [
+        {
+          "id": "8e77de75-10b7-5e99-a842-e2a414890ba4",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-201",
+          "role": "BUSINESS",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "059c8f87-a9b4-5a28-981c-860a710764b1",
+            "kind": "USER",
+            "displayName": "Business Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "business@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        },
+        {
+          "id": "e254f557-a466-5a6e-adab-b03954b29090",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-201",
+          "role": "PRODUCT",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "04d734df-7041-5dcd-972b-83f33eba6e6a",
+            "kind": "USER",
+            "displayName": "Product Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "product@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        },
+        {
+          "id": "d5b80115-71cf-549d-8d6c-57f484f0a92b",
+          "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+          "revision": 1,
+          "aiId": "AI-201",
+          "role": "TECHNICAL",
+          "principal": {
+            "tenantId": "dff15b2e-f335-5134-834b-bfb30846248d",
+            "objectId": "acec9f5f-7f9d-5623-a701-8c90d0ac4226",
+            "kind": "USER",
+            "displayName": "Technical Example",
+            "resolution": "RESOLVED",
+            "originalLabel": "technical@example.org",
+            "validatedAt": "2026-11-28T09:00:00Z"
+          },
+          "isPrimary": true,
+          "effectiveFrom": "2026-10-01"
+        }
+      ],
+      "customValues": {
+        "15a275ab-3dc3-586c-917e-c3567410a655": 90
+      },
+      "publicationId": "e97e2beb-5ed0-5457-b4cc-95f77552c6a2"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "7a440b1f-86fd-58ec-b076-586aaf1e6c41",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "fromAiId": "AI-042",
+      "toAiId": "AI-120",
+      "relationshipType": "USES",
+      "active": true
+    },
+    {
+      "id": "de389efd-5fd8-5dde-824e-3756a38f84d3",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "fromAiId": "AI-042",
+      "toAiId": "AI-201",
+      "relationshipType": "USES",
+      "active": true
+    },
+    {
+      "id": "d1af16b2-98a7-5547-a10d-fc0d45d4319d",
+      "workspaceId": "5b9a5f6c-126b-578d-bcf5-72f20ab87d28",
+      "revision": 1,
+      "fromAiId": "AI-043",
+      "toAiId": "AI-201",
+      "relationshipType": "USES",
+      "active": true
+    }
+  ]
+}

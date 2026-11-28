@@ -1,0 +1,78 @@
+{
+  "notice": "Illustrative prices and charges, not vendor quotations or real financial data.",
+  "period": "2026-10",
+  "basis": "ACTUAL",
+  "facts": [
+    {
+      "key": "direct",
+      "aiId": "AI-042",
+      "amount": "100.000000",
+      "currency": "EUR"
+    },
+    {
+      "key": "shared",
+      "aiId": "AI-201",
+      "amount": "60.000000",
+      "currency": "EUR",
+      "shares": {
+        "AI-042": "60",
+        "AI-043": "40"
+      }
+    },
+    {
+      "key": "unknown",
+      "aiId": null,
+      "amount": "20.000000",
+      "currency": "EUR"
+    },
+    {
+      "key": "credit",
+      "aiId": "AI-042",
+      "amount": "-10.000000",
+      "currency": "EUR"
+    },
+    {
+      "key": "usd",
+      "aiId": "AI-042",
+      "amount": "7.500000",
+      "currency": "USD"
+    }
+  ],
+  "expected": {
+    "sourceTotals": {
+      "EUR": "170.000000",
+      "USD": "7.500000"
+    },
+    "allocatedEur": {
+      "AI-042": "126.000000",
+      "AI-043": "24.000000",
+      "UNALLOCATED": "20.000000"
+    },
+    "documents": "10000",
+    "ai042EurPerDocument": "0.012600000000"
+  },
+  "roundingCases": [
+    {
+      "amount": "0.000001",
+      "shares": {
+        "AI-042": "50",
+        "AI-043": "50"
+      },
+      "expected": {
+        "AI-042": "0.000001",
+        "AI-043": "0.000000"
+      }
+    },
+    {
+      "amount": "-0.000001",
+      "shares": {
+        "AI-042": "50",
+        "AI-043": "50"
+      },
+      "expected": {
+        "AI-042": "-0.000001",
+        "AI-043": "0.000000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+﻿AI Identifier;Title;Business purpose;Process owner;Product owner;Technical owner;Business area;Type;Impact score;Unused note
+AI-042;Claims assistant;Illustrative claims assistant for governance design validation.;business@example.org;product@example.org;technical@example.org;Claims;Use case;80;Ignore during import
+AI-043;Contact centre copilot;Illustrative contact centre copilot for governance design validation.;business@example.org;product@example.org;technical@example.org;Contact centre;Use case;60;Ignore during import
+AI-120;Document extraction tool;Illustrative document extraction tool for governance design validation.;business@example.org;product@example.org;technical@example.org;Shared tooling;Tool;50;Ignore during import
+AI-201;Shared model endpoint;Illustrative shared model endpoint for governance design validation.;business@example.org;product@example.org;technical@example.org;AI platform;Shared service;90;Ignore during import

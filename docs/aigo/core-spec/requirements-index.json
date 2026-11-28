@@ -1,0 +1,3844 @@
+{
+  "status": "Target requirements; related scenarios are design links, not proof of implementation or exhaustive assertion coverage.",
+  "requirements": [
+    {
+      "id": "BAS-001",
+      "section": "1 Purpose and authority",
+      "line": 16,
+      "requirement": "Implement all eight RFP outcomes: environment-aware portfolio; purpose and accountability; component/deployment traceability; human/workload access visibility; auditability; operational evidence; actual costs and projections; discovery and reconciliation. A small interface must not remove these capabilities.",
+      "relatedScenarioIds": [
+        "AS-053"
+      ]
+    },
+    {
+      "id": "BAS-002",
+      "section": "1 Purpose and authority",
+      "line": 18,
+      "requirement": "The RFP's no-Jira-dependency rule supersedes earlier suggestions to make Jira a required connector. Azure DevOps is the required delivery source. Optional Git or documentation adapters may be configured. There shall be no required Jira licence, account, workflow, endpoint or background call.",
+      "relatedScenarioIds": [
+        "AS-053"
+      ]
+    },
+    {
+      "id": "BAS-003",
+      "section": "1 Purpose and authority",
+      "line": 20,
+      "requirement": "The application becomes the authoritative registry after the initial CSV import. SharePoint is not a continuous registry master. External source systems remain authoritative for their own technical observations, charges and source decisions.",
+      "relatedScenarioIds": [
+        "AS-053"
+      ]
+    },
+    {
+      "id": "BAS-004",
+      "section": "1 Purpose and authority",
+      "line": 22,
+      "requirement": "The RFP proposes Dataverse and Power Platform and assigns final service selection to Architecture. Dataverse is the baseline governance-store proposal. A custom portal supplies the agreed grid/import experience. PostgreSQL as the authoritative governance store is an explicit alternative requiring decision D-01, not a silently substituted baseline. No two stores may accept competing edits to the same governance information.",
+      "relatedScenarioIds": [
+        "AS-053"
+      ]
+    },
+    {
+      "id": "BAS-005",
+      "section": "1 Purpose and authority",
+      "line": 24,
+      "requirement": "MUST/shall indicates a delivery obligation. Proposed defaults are engineering assumptions, not claims that the product owner approved specific numbers. An unresolved decision names its default, decision owner and release gate in section 30. Architecture choices may change storage or deployment, but cannot remove required functional outcomes.",
+      "relatedScenarioIds": [
+        "AS-053"
+      ]
+    },
+    {
+      "id": "BAS-006",
+      "section": "1 Purpose and authority",
+      "line": 26,
+      "requirement": "This specification, its OpenAPI contract, dictionary, MCP definitions, fixtures and acceptance scenarios describe target behaviour. They do not assert that the existing VerifyWise fork implements it. Historical `target-*` documents and the earlier Core proposal are superseded where inconsistent, notably their exclusions of forecasting, budgets, effective access and reconciliation.",
+      "relatedScenarioIds": [
+        "AS-053"
+      ]
+    },
+    {
+      "id": "AUT-001",
+      "section": "2 Users and authorization",
+      "line": 45,
+      "requirement": "Production human authentication shall use the approved Entra tenant and current supported authentication libraries. No local password accounts or demonstration bypass may authenticate normal production users. External auditors require an explicitly approved guest/group grant.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-002",
+        "AS-003",
+        "AS-004",
+        "AS-054",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "AUT-002",
+      "section": "2 Users and authorization",
+      "line": 47,
+      "requirement": "Authorize every UI-backed API, REST client, export, model tool and MCP call server-side using current permission bundles, record grants, field policy and workspace. Hiding a screen/column is not access control. Return 404 for a record outside authorized scope, without disclosing its existence.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-002",
+        "AS-003",
+        "AS-004",
+        "AS-054",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "AUT-003",
+      "section": "2 Users and authorization",
+      "line": 49,
+      "requirement": "AIGO and Auditor portfolio-wide access is an explicit configured grant. Owners/contributors normally see assigned records and explicitly granted dependencies. A dependency relationship does not grant access to an otherwise restricted entity. Aggregate counts, search results, financial totals and model context must exclude inaccessible records/fields.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-002",
+        "AS-003",
+        "AS-004",
+        "AS-054",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "AUT-004",
+      "section": "2 Users and authorization",
+      "line": 51,
+      "requirement": "Default separation of duties: a release or exception requester cannot be its sole independent approver. Platform administrators cannot approve merely by administering the application. Reviewer delegation is explicit, effective-dated and audited. An organization may require two named approvals through a versioned policy template.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-002",
+        "AS-003",
+        "AS-004",
+        "AS-054",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "AUT-005",
+      "section": "2 Users and authorization",
+      "line": 53,
+      "requirement": "Re-evaluate authorization for each write and agent tool call. Proposed maximum permission-cache duration is five minutes; privileged decisions recheck current application grants synchronously. Revoked roles must not survive in conversation state, queued user actions or export URLs. A revoked user cannot obtain new results through an existing session.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-002",
+        "AS-003",
+        "AS-004",
+        "AS-054",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "AUT-006",
+      "section": "2 Users and authorization",
+      "line": 55,
+      "requirement": "Connector credentials are workload credentials with explicitly scoped provider permissions. A connector's broad Azure access never becomes the user's application access. Authentication configuration, permission changes and access refusals are audited without logging tokens.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-002",
+        "AS-003",
+        "AS-004",
+        "AS-054",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "AUT-007",
+      "section": "2 Users and authorization",
+      "line": 57,
+      "requirement": "User-role administration and external Azure access reporting are distinct modules. AIGO Core may observe Azure grants and generate review/remediation records, but shall not create, revoke or activate source permissions. Remediation deep-links to the approved authoritative process.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-002",
+        "AS-003",
+        "AS-004",
+        "AS-054",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "AUT-008",
+      "section": "2 Users and authorization",
+      "line": 59,
+      "requirement": "All registered human owners retain original imported labels, resolved Entra object IDs and resolution status. Business responsibility and application write permissions are distinct: assigning an owner label does not silently grant an account access.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-002",
+        "AS-003",
+        "AS-004",
+        "AS-054",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "DAT-001",
+      "section": "3 Information ownership and consistency",
+      "line": 73,
+      "requirement": "UI, REST, reporting exports, MCP and chat shall call the same authorization-aware query/calculation services. The browser and model must not independently recompute authoritative totals or approval states.",
+      "relatedScenarioIds": [
+        "AS-008",
+        "AS-009",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-019",
+        "AS-020",
+        "AS-026",
+        "AS-047"
+      ]
+    },
+    {
+      "id": "DAT-002",
+      "section": "3 Information ownership and consistency",
+      "line": 75,
+      "requirement": "Every source-derived response carries `sourceSystem`, `connectionId`, `sourceRecordId`, source URI where allowed, `observedAt`, `sourceDataAsOf` if known, last successful collection, retrieval outcome, coverage and snapshot/version identifiers. Collection time does not establish the age of the source data.",
+      "relatedScenarioIds": [
+        "AS-008",
+        "AS-009",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-019",
+        "AS-020",
+        "AS-026",
+        "AS-047"
+      ]
+    },
+    {
+      "id": "DAT-003",
+      "section": "3 Information ownership and consistency",
+      "line": 77,
+      "requirement": "Unknown, missing, inaccessible, stale, unsupported and not-applicable are distinct. A failed or partial collection cannot establish zero resources, zero spend, no permissions or healthy operation. Retain the last successful complete snapshot and separately show the current retrieval error.",
+      "relatedScenarioIds": [
+        "AS-008",
+        "AS-009",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-019",
+        "AS-020",
+        "AS-026",
+        "AS-047"
+      ]
+    },
+    {
+      "id": "DAT-004",
+      "section": "3 Information ownership and consistency",
+      "line": 79,
+      "requirement": "Timestamps are ISO 8601 UTC with `Z`. User display defaults to Europe/Bratislava and supports daylight-saving transitions. Dates are `YYYY-MM-DD`; billing months are `YYYY-MM`. A source timestamp over five minutes in the future is invalid evidence unless an approved source-specific clock policy explains it.",
+      "relatedScenarioIds": [
+        "AS-008",
+        "AS-009",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-019",
+        "AS-020",
+        "AS-026",
+        "AS-047"
+      ]
+    },
+    {
+      "id": "DAT-005",
+      "section": "3 Information ownership and consistency",
+      "line": 81,
+      "requirement": "Mutable objects have an integer `revision`; human writes use strong ETags such as `\"r12\"` and matching `If-Match`. Missing preconditions return 428; stale revisions return 409 with the current revision, without silently overwriting another user's work. A refused write creates no successful-change event. Empty and zero values must remain distinguishable; numeric zero and boolean false must survive UI rendering, imports and exports.",
+      "relatedScenarioIds": [
+        "AS-008",
+        "AS-009",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-019",
+        "AS-020",
+        "AS-026",
+        "AS-047"
+      ]
+    },
+    {
+      "id": "DAT-006",
+      "section": "3 Information ownership and consistency",
+      "line": 83,
+      "requirement": "Every published report/query references a consistent registry publication and the exact source/financial/scenario versions used. A report may combine sources of different ages only when each age/coverage is visible. Do not imply a cross-provider atomic timestamp that was not obtained.",
+      "relatedScenarioIds": [
+        "AS-008",
+        "AS-009",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-019",
+        "AS-020",
+        "AS-026",
+        "AS-047"
+      ]
+    },
+    {
+      "id": "DAT-007",
+      "section": "3 Information ownership and consistency",
+      "line": 85,
+      "requirement": "Governance and observation storage adapters must implement the same logical contracts. Dataverse does not imply duplicate manual data entry; PostgreSQL does not imply a different product. Native provider IDs and immutable application IDs are preserved during migration between qualified adapters.",
+      "relatedScenarioIds": [
+        "AS-008",
+        "AS-009",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-019",
+        "AS-020",
+        "AS-026",
+        "AS-047"
+      ]
+    },
+    {
+      "id": "DAT-008",
+      "section": "3 Information ownership and consistency",
+      "line": 87,
+      "requirement": "Schema changes and bulk imports require atomic logical publication. A PostgreSQL adapter may use an ACID transaction. A Dataverse adapter may stage immutable record/field versions under a publication ID, validate the complete manifest, and atomically commit the publication marker with a compare-and-swap of the workspace registry revision. Queries expose only committed publications. Failed staging leaves the active registry unchanged. Every ordinary edit also advances that registry revision; an import cannot publish over intervening edits. Never implement an apparently atomic import as individually visible batches. Adapter qualification must prove crash recovery and concurrent-edit behaviour.",
+      "relatedScenarioIds": [
+        "AS-008",
+        "AS-009",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-019",
+        "AS-020",
+        "AS-026",
+        "AS-047"
+      ]
+    },
+    {
+      "id": "IDN-001",
+      "section": "4 Canonical entities and field conventions",
+      "line": 111,
+      "requirement": "Public `aiId` is immutable, uppercase, 1–48 characters matching `^[A-Z0-9][A-Z0-9._-]{0,47}$`. Normalize surrounding whitespace and ASCII case during import; preserve the original in provenance. Uniqueness is across all three record types in the workspace. Internal UUID and external native IDs are different fields.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-016"
+      ]
+    },
+    {
+      "id": "IDN-002",
+      "section": "4 Canonical entities and field conventions",
+      "line": 113,
+      "requirement": "Registry types are `AI_SYSTEM`, `AI_TOOL`, `SHARED_AI_SERVICE`. The UI labels AI_SYSTEM as “Use case / AI system.” Do not create a second record merely because a use case is also called a system. Models, prompts, indexes and raw Azure resources are technical assets unless explicitly registered as independently governed services.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-016"
+      ]
+    },
+    {
+      "id": "IDN-003",
+      "section": "4 Canonical entities and field conventions",
+      "line": 115,
+      "requirement": "New generated IDs use `AI-` plus a minimum three-digit monotonically increasing number, transactionally reserved above imported matching numeric IDs. Retired, deleted, failed-reserved and migrated IDs are never reused. Importing `AI-042` advances the numeric high-water mark; importing `AI-DEMO-001` does not supply a numeric suffix for this sequence.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-016"
+      ]
+    },
+    {
+      "id": "IDN-004",
+      "section": "4 Canonical entities and field conventions",
+      "line": 117,
+      "requirement": "An AI ID spans DEV, TEST/UAT and PROD. Each Deployment has its own UUID, environment, version and native references. A change of environment or release does not allocate a new AI ID.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-016"
+      ]
+    },
+    {
+      "id": "IDN-005",
+      "section": "4 Canonical entities and field conventions",
+      "line": 119,
+      "requirement": "Native asset uniqueness is provider/tenant/connection scope plus normalized native identifier and asset type. Normalization is provider-specific: preserve case-sensitive identifiers; do not lowercase all provider IDs indiscriminately. Retain original values for source navigation.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-016"
+      ]
+    },
+    {
+      "id": "IDN-006",
+      "section": "4 Canonical entities and field conventions",
+      "line": 121,
+      "requirement": "Demo records use separate deployment/storage or an explicitly isolated demo workspace, not a hidden flag that allows them into live totals. Imported demo fixtures cannot count as live findings, charges, approvals or coverage. Shared demos contain fictional data only.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-016"
+      ]
+    },
+    {
+      "id": "IDN-007",
+      "section": "4 Canonical entities and field conventions",
+      "line": 123,
+      "requirement": "Relationships support `USES` and `RELATED_TO`. USES permits System→Tool/Service, Tool→Service and Service→Service. Reject self-links, missing/inaccessible targets and dependency cycles. RELATED_TO is symmetric and does not imply access, approval or financial allocation.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-016"
+      ]
+    },
+    {
+      "id": "IDN-008",
+      "section": "4 Canonical entities and field conventions",
+      "line": 125,
+      "requirement": "A technical asset may support several entities, but has at most one reviewed primary cost-owner mapping for a period. Shared use is represented by relationships and allocation rules. Automatic discovery shall not create duplicate cost facts or fan a charge out to every dependent entity.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-016"
+      ]
+    },
+    {
+      "id": "REG-001",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 129,
+      "requirement": "Required new-record fields: name (trimmed 1–200), record type, purpose/intended use (1–6000), business area and accountable business owner. Product and technical owners, operating team, data/use/risk descriptors and cost centre are required before release according to the selected policy. Imported incomplete records are allowed with explicit quality findings.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "REG-002",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 131,
+      "requirement": "Core fields include lifecycle, business/product/technical/operations/Data Science ownership, vendor/service reference, intended and prohibited uses, users/affected people, human oversight, AI function/autonomy, data categories/sensitivity, recorded AI Act roles/classification, criticality, inherent/residual risk, assessment state, last/next review and source relationships. AI Act roles can include provider and deployer together. Record classifications and their methodology/evidence; do not automatically produce a legal conclusion.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "REG-003",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 133,
+      "requirement": "Create saves registry version, AI ID reservation and audit event atomically. Return the assigned ID and revision and open detail view. Cancel preserves no record. Duplicate names are allowed with visible AI IDs. Identity/name/type may be searched independently.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "REG-004",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 135,
+      "requirement": "Authorized users may edit permitted values inline in Portfolio or in the detail form. Both paths use identical typed validation, permissions, reasons and revision checks. A changed cell remains visibly unsaved until the server accepts it; a rejected edit preserves the user's input and explains the error.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "REG-005",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 137,
+      "requirement": "Inline saves occur on explicit Enter/Save or blur after a valid changed value; Escape cancels. Do not save on every keystroke. Require a change reason for ownership, lifecycle, classification, risk/decision fields and bulk edits; ordinary descriptive edits may use an explicit default “Registry maintenance” reason. Display the final persisted state and revision.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "REG-006",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 139,
+      "requirement": "Bulk edit supports up to 500 selected authorized records per request as a proposed default. Preview changes, collect a reason, validate all rows and apply all or none. A stale revision or unauthorized target refuses the batch. Exclude source observations, computed values and immutable identifiers.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "REG-007",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 141,
+      "requirement": "Lifecycle phases are `DEFINE`, `ASSESS`, `DESIGN`, `BUILD_TEST`, `RELEASE_REVIEW`, `OPERATE`, `RETIRING`, `RETIRED`. Pause is a separate status retaining its underlying phase and reason. A UI may use shorter labels without changing these semantic states. Pilot is a deployment/use-stage attribute, not proof of production approval.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "REG-008",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 143,
+      "requirement": "Retirement begins with a requested reason, responsible technical owner and checklist. Capture source evidence/attestation of endpoint deactivation, access removal, data/log disposition and final finance status. Until complete show RETIRING, not RETIRED. Core does not stop source endpoints itself. Reopening requires a reason and new review; IDs/history remain unchanged.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "REG-009",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 145,
+      "requirement": "Hard deletion of a published governed entity is not a normal user operation. Correct mistakes through retirement, superseding values and retention-controlled procedures. Purge operations require an approved retention/legal-hold policy and leave an authorized disposition record and identity tombstone.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "REG-010",
+      "section": "5 Registry creation editing retirement and export",
+      "line": 147,
+      "requirement": "Registry JSON/CSV export contains stable field IDs plus current labels/type metadata and permitted values. Exporting a view respects current record/field permissions, filters, scope and as-of publication. Hide/show preferences do not delete values or establish confidentiality.",
+      "relatedScenarioIds": [
+        "AS-009",
+        "AS-013",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "COL-001",
+      "section": "6 Configurable columns and saved views",
+      "line": 151,
+      "requirement": "Administrators with `schema.manage` can create custom fields of type TEXT, LONG_TEXT, INTEGER, DECIMAL, DATE, BOOLEAN, SINGLE_CHOICE, MULTI_CHOICE or URL. Definitions include immutable field ID, label (1–120), help text, record-type applicability, required phase, validation, classification, default visibility and explicit read/write permission policy.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "COL-002",
+      "section": "6 Configurable columns and saved views",
+      "line": 153,
+      "requirement": "Stable system fields cannot be deleted, retyped or repurposed. Labels/order/visibility may change where doing so does not hide identity or mandatory action context. AI ID/name remain visible in the default registry view. Duplicate display labels are refused case-insensitively within one record-type layout.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "COL-003",
+      "section": "6 Configurable columns and saved views",
+      "line": 155,
+      "requirement": "Choice options have immutable option IDs and mutable labels; imports store explicit source-label-to-option-ID mappings. Renaming a label preserves values/history/profiles. Fixed core enumerations use immutable canonical symbols such as AI_SYSTEM; profiles map display labels through explicit system-value mappings. Custom choice options use UUID identities. Archived options remain readable historically but cannot be assigned in new edits without restoration.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "COL-004",
+      "section": "6 Configurable columns and saved views",
+      "line": 157,
+      "requirement": "New required fields create completeness findings on existing applicable records. Do not invent defaults to make old records appear complete. Defaults apply to explicitly selected new-record/import behaviour, not retroactive silent fills.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "COL-005",
+      "section": "6 Configurable columns and saved views",
+      "line": 159,
+      "requirement": "Field definitions are workspace-wide and versioned. Users may save personal view order, width, visibility, filters and sort; administrators may publish shared saved views. Presentation changes never mutate the schema or other users' preferences.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "COL-006",
+      "section": "6 Configurable columns and saved views",
+      "line": 161,
+      "requirement": "Type changes require a conversion preview showing every affected value, failures and precision loss. Compatible changes publish a schema/value migration atomically; incompatible values block commit until resolved. Never reinterpret a date/number from its label or overwrite text to force conversion.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "COL-007",
+      "section": "6 Configurable columns and saved views",
+      "line": 163,
+      "requirement": "Removing a custom field archives it. Preserve definitions, historical values, references and import-profile links. Restore makes retained values available again. Profiles referencing archived fields require review before reuse. A draft profile saved before field creation retains reviewed new-field templates; only a successfully published field receives a reusable committed field-ID mapping in a new profile version. Permanent physical deletion follows retention procedures only.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "COL-008",
+      "section": "6 Configurable columns and saved views",
+      "line": 165,
+      "requirement": "Custom fields participate in permitted search/filtering, detail layouts, registry export, REST and MCP projections. Unknown/new fields remain typed. Do not restrict all custom values to unvalidated strings or expose restricted custom fields to the model.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "COL-009",
+      "section": "6 Configurable columns and saved views",
+      "line": 167,
+      "requirement": "Column controls support rename, reorder, show/hide and archive with immediate explanatory preview. Keyboard users can perform all operations without drag-and-drop. Use an explicit confirmation for archive or type conversion.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "COL-010",
+      "section": "6 Configurable columns and saved views",
+      "line": 169,
+      "requirement": "The schema service exposes supported operations/version and required-field policies. Every write validates against the active schema version; a form open across a breaking schema change receives a conflict and a guided reload preserving entered values.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-008",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "IMP-001",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 173,
+      "requirement": "The wizard has Upload → Map/resolve → Preview → Commit/result stages. Support UTF-8 with optional BOM, comma/semicolon/tab delimiters, quoted delimiters/multiline values and CRLF/LF. Display detected settings and permit explicit override. Reject malformed quoting, missing/duplicate headers and inconsistent row lengths. Proposed limits: 10 MiB uncompressed and 20,000 data rows; process large previews asynchronously.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-002",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 175,
+      "requirement": "Display every source header, representative values, target field ID/label/type and mapping status. Each header targets an existing permitted field, a proposed new custom field or Ignore. Suggested aliases are reviewable suggestions. Reject duplicate target assignments unless a separately specified transformation explicitly merges them; no general scripting/formulas are available.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-003",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 177,
+      "requirement": "Map AI ID for matching. Modes are CREATE_ONLY and CREATE_AND_UPDATE. Missing IDs generate new IDs only when an explicit option is enabled; preview labels them “New ID on commit” and an idempotent commit assigns them once. A changed source ID is a new record candidate, never a rename. Case-normalized duplicate source IDs block the entire batch.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-004",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 179,
+      "requirement": "Require an explicit default record type if the file does not map one. Preserve mapped types; changing an existing record type requires a separate reviewed conversion, not an incidental import. Retain absent records; CSV absence never retires or deletes an entity.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-005",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 181,
+      "requirement": "Store original owner labels and try an approved deterministic identity lookup. Ambiguous/inactive/not-found owners remain unresolved and flagged. Do not match people solely by similar display name or invent an email/object ID. A reviewer can select the correct authorized Entra identity before committing or retain an unresolved legacy value.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-006",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 183,
+      "requirement": "Unmapped/absent fields preserve existing values. Default blank-cell policy is KEEP_EXISTING on updates and EMPTY on new rows. CLEAR_EXISTING is an explicit per-field/profile choice, shown in the preview; it cannot clear a mandatory field or AI ID. Date formats, decimal separators and choice label conversions are explicit; no locale guessing for ambiguous values.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-007",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 185,
+      "requirement": "Creating a field during mapping stages a definition and typed conversion. The field and associated values become visible only on successful import publication. Preview/abandon creates no live schema fields or registry rows. Proposal staging does not authorize schema changes for a user lacking `schema.manage`.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-008",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 187,
+      "requirement": "Preview shows new/updated/unchanged rows, retained absent rows, proposed schema additions, unresolved identities, ignored columns, blocking errors/warnings and before/after values by field. Permit filtering errors and downloading an authorized row/column error report. Errors identify source row/header and target field; warnings require acknowledgment where configured.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-009",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 189,
+      "requirement": "A preview is bound to file hash, mapping/profile revision, schema revision, workspace registry revision and normalized proposed operations, and expires after 24 hours by proposed default. Commit rechecks all bindings and permissions. Intervening registry/schema/profile changes require a new preview; hidden partial application is prohibited.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-010",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 191,
+      "requirement": "Commit is asynchronous when needed and idempotent by batch ID/commit key. Publish validated schema additions, record versions, identity reservations, audit provenance and the commit result atomically/logically atomically under DAT-008. Return final IDs/counts. Repeating the committed operation returns its original result. A crash resumes/finalizes or aborts the same batch; it cannot create duplicate records.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-011",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 193,
+      "requirement": "Save named, versioned mapping profiles with source headers, immutable field/option IDs, type/date/number/blank policies, default record type and identity strategy. Changed/missing headers or incompatible/archived fields trigger review; extra headers default to Ignore visibly. Reusing a profile initiates another explicit import, not background SharePoint synchronization.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "IMP-012",
+      "section": "7 CSV initialization and mapping wizard",
+      "line": 195,
+      "requirement": "Uploaded files and error reports are private to authorized import actors and designated administrators; model context excludes raw CSV by default. Stage retention defaults to seven days after completion/expiry, configurable with legal holds. Reject ZIP/macro/executable uploads masquerading as CSV. CSV exports neutralize spreadsheet formulas in text fields without corrupting typed numeric credits or canonical JSON values.",
+      "relatedScenarioIds": [
+        "AS-005",
+        "AS-006",
+        "AS-007",
+        "AS-010",
+        "AS-011",
+        "AS-012",
+        "AS-014"
+      ]
+    },
+    {
+      "id": "DEP-001",
+      "section": "8 Relationships components deployments and environments",
+      "line": 199,
+      "requirement": "Detail shows each deployment separately with environment DEV/TEST/PROD (UAT maps to TEST with original label retained), deployment mode AZURE/SAAS/EXTERNAL_API/ON_PREM, observed state, version/configuration reference, region, subscription/resource group, endpoints, deployment time, source release and responsible technical/operating owners.",
+      "relatedScenarioIds": [
+        "AS-013",
+        "AS-015",
+        "AS-030",
+        "AS-039",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "DEP-002",
+      "section": "8 Relationships components deployments and environments",
+      "line": 201,
+      "requirement": "Several deployments and regions may exist in the same environment. A system without Azure assets may use a declared SaaS/external deployment with supporting attestation. “No deployment expected” is an explicit reasoned state, distinct from unknown or an incomplete discovery scope.",
+      "relatedScenarioIds": [
+        "AS-013",
+        "AS-015",
+        "AS-030",
+        "AS-039",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "DEP-003",
+      "section": "8 Relationships components deployments and environments",
+      "line": 203,
+      "requirement": "Governance phase and actual deployment state remain separate. Discovery of an operating PROD endpoint for an unapproved entity creates an actionable finding. Do not change the entity's approval merely to agree with the source.",
+      "relatedScenarioIds": [
+        "AS-013",
+        "AS-015",
+        "AS-030",
+        "AS-039",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "DEP-004",
+      "section": "8 Relationships components deployments and environments",
+      "line": 205,
+      "requirement": "Associate model/version/provider, agent, API, prompt-template reference, RAG index, dataset/source and resource assets as typed components. Keep restricted contents and code in source tools. Technical version changes preserve prior snapshots and trigger configured reassessment checks.",
+      "relatedScenarioIds": [
+        "AS-013",
+        "AS-015",
+        "AS-030",
+        "AS-039",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "DEP-005",
+      "section": "8 Relationships components deployments and environments",
+      "line": 207,
+      "requirement": "Environment comparison shows known differences in model/version, configuration hash, resource type/region, release and policy-relevant attributes, with source timestamps. Mark attributes unsupported/missing; do not label two unknown configurations equal. Do not display secrets or sensitive connection strings in diffs.",
+      "relatedScenarioIds": [
+        "AS-013",
+        "AS-015",
+        "AS-030",
+        "AS-039",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "DEP-006",
+      "section": "8 Relationships components deployments and environments",
+      "line": 209,
+      "requirement": "Reviewed mappings bind a native object to a registry entity/deployment and relationship role. Validate target existence, scope access, connection capability and effective dates. Source-claimed AI IDs are discovery evidence, not authority to overwrite a reviewed conflicting mapping. Unresolved conflicts create findings and suspend ambiguous attribution.",
+      "relatedScenarioIds": [
+        "AS-013",
+        "AS-015",
+        "AS-030",
+        "AS-039",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "DEP-007",
+      "section": "8 Relationships components deployments and environments",
+      "line": 211,
+      "requirement": "A source-object mapping change does not edit the external object. Deactivate mappings with a reason and revision; retain old evidence under its historical association. Collectors recheck mapping/configuration revisions before publishing and cannot reactivate a mapping changed during a run.",
+      "relatedScenarioIds": [
+        "AS-013",
+        "AS-015",
+        "AS-030",
+        "AS-039",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "DEP-008",
+      "section": "8 Relationships components deployments and environments",
+      "line": 213,
+      "requirement": "Dependency views show Uses/Used by, type, environment scope where applicable and direct/transitive path. Do not count component nodes as extra business systems. Do not inherit approvals, permissions, risk acceptance or charge allocations through an edge without an explicit applicable rule.",
+      "relatedScenarioIds": [
+        "AS-013",
+        "AS-015",
+        "AS-030",
+        "AS-039",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "OWN-001",
+      "section": "9 Ownership and periodic confirmation",
+      "line": 217,
+      "requirement": "Use effective-dated ownership assignments for BUSINESS, PRODUCT, TECHNICAL, OPERATIONS and DATA_SCIENCE roles, including principal ID/type, display snapshot, source, resolution/active status, assignment dates and change reason. At most one primary accountable owner per required category/record/date; additional contributors are explicit.",
+      "relatedScenarioIds": [
+        "AS-014",
+        "AS-023",
+        "AS-025",
+        "AS-030",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "OWN-002",
+      "section": "9 Ownership and periodic confirmation",
+      "line": 219,
+      "requirement": "Validate internal owners against the configured Entra directory and record validation time. Source access failures produce Unknown validation, not Inactive. Inactive/deleted/ambiguous identities create findings; do not remove historical accountability.",
+      "relatedScenarioIds": [
+        "AS-014",
+        "AS-023",
+        "AS-025",
+        "AS-030",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "OWN-003",
+      "section": "9 Ownership and periodic confirmation",
+      "line": 221,
+      "requirement": "Before release, business/product/technical owners must be resolved and active, with an operating team and cost centre where policy requires them. External supplier responsibility may be recorded, but must not replace the organization's internal accountable owner required by its policy.",
+      "relatedScenarioIds": [
+        "AS-014",
+        "AS-023",
+        "AS-025",
+        "AS-030",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "OWN-004",
+      "section": "9 Ownership and periodic confirmation",
+      "line": 223,
+      "requirement": "Ownership reviews default to every 90 days; access reviews default to every 90 days with shorter risk-based intervals configurable. Material changes or a detected inactive owner may create an immediate review. Record due date, scope/version, reviewer, result and evidence.",
+      "relatedScenarioIds": [
+        "AS-014",
+        "AS-023",
+        "AS-025",
+        "AS-030",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "OWN-005",
+      "section": "9 Ownership and periodic confirmation",
+      "line": 225,
+      "requirement": "An attestation is an accountable confirmation of a defined snapshot, not a free-floating checkbox. Preserve confirmed assignments, discrepancies, requested changes and resulting audit events. A directory/source change after the snapshot marks the review's changed scope visibly.",
+      "relatedScenarioIds": [
+        "AS-014",
+        "AS-023",
+        "AS-025",
+        "AS-030",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "OWN-006",
+      "section": "9 Ownership and periodic confirmation",
+      "line": 227,
+      "requirement": "Reassigning ownership requires authorization, reason and revision; update future notifications and open review routing atomically. Notify prior/new owners through the approved in-application/outbox mechanism without sharing restricted record contents with an unauthorized recipient.",
+      "relatedScenarioIds": [
+        "AS-014",
+        "AS-023",
+        "AS-025",
+        "AS-030",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "ACC-001",
+      "section": "10 Access visibility and review",
+      "line": 231,
+      "requirement": "Collect observed entitlements for users, groups, service principals and managed identities from the approved Entra, RBAC/PIM and resource-specific interfaces. Preserve immutable principal, role definition, assignment, resource/scope and source identifiers. Treat licence/API/permission limits as explicit coverage outcomes.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-002",
+      "section": "10 Access visibility and review",
+      "line": 233,
+      "requirement": "Display entitlement derivation: direct/inherited role assignment, parent scope, group membership path, relevant condition/deny assignment, and privileged status (active/eligible/expired/unknown). Distinguish an eligible PIM role from active authorization. Show source timestamp and validation coverage beside results.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-003",
+      "section": "10 Access visibility and review",
+      "line": 235,
+      "requirement": "Expand nested groups only through the approved directory permissions and bounded traversal with cycle detection. A truncated, inaccessible, dynamic or otherwise unresolved membership path is partial evidence, not proof of exclusion. The system must not claim exhaustive effective access from a list of direct grants alone.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-004",
+      "section": "10 Access visibility and review",
+      "line": 237,
+      "requirement": "Report coverage separately for control-plane RBAC, directory/group expansion, PIM, resource data-plane and application/API authorization. Overall coverage is the least complete required dimension; a missing data-plane adapter cannot be masked by complete control-plane results.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-005",
+      "section": "10 Access visibility and review",
+      "line": 239,
+      "requirement": "The UI distinguishes OBSERVED_GRANTS, VERIFIED_FOR_SUPPORTED_SCOPE, PARTIAL, UNAVAILABLE and NOT_APPLICABLE coverage. “Verified” means all configured required dimensions for that stated scope/time were successfully evaluated, not a guarantee about unobserved systems or future access.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-006",
+      "section": "10 Access visibility and review",
+      "line": 241,
+      "requirement": "Filter by entity, deployment/environment, principal category, role, scope, privileged status, access category, source and review state. Show a readable “why this principal has this observed grant” chain and an authorized source link.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-007",
+      "section": "10 Access visibility and review",
+      "line": 243,
+      "requirement": "Highlight privileged/stale/unreviewed/orphan workload identities, unresolved owners and source changes since last review. Raising a finding does not revoke a source permission or activate a PIM role.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-008",
+      "section": "10 Access visibility and review",
+      "line": 245,
+      "requirement": "Access reviews pin their entitlement snapshot and required coverage. Reviewers may CONFIRM, REQUEST_REMOVAL, REQUEST_CHANGE or MARK_UNKNOWN per item, with reason/evidence and due date. Aggregate completion requires every required item to have a permitted disposition; Unknown cannot be displayed as a clean confirmation.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-009",
+      "section": "10 Access visibility and review",
+      "line": 247,
+      "requirement": "Source remediation is tracked by an external authoritative reference and a corrective action. Resolve a requested removal only after a subsequent successful observation or approved exceptional attestation confirms the disposition; a source collection failure cannot close it.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-010",
+      "section": "10 Access visibility and review",
+      "line": 249,
+      "requirement": "Provide authorized deep links to source access information where detailed collection is unavailable. Mark LINK_ONLY and its limits. This satisfies a fallback view, not the final obligation to implement the agreed access-coverage matrix in D-04.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-011",
+      "section": "10 Access visibility and review",
+      "line": 251,
+      "requirement": "Application roles must not use the collected rights of a workload account to let a user inspect restricted entitlements. Source configuration, sensitive principal details, exports and model responses use the same application record/field policy.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "ACC-012",
+      "section": "10 Access visibility and review",
+      "line": 253,
+      "requirement": "A source's omission of an entitlement is only evidence of removal after a complete successful collection of the same comparable scope. Preserve historical grants and diffs; do not overwrite the review snapshot.",
+      "relatedScenarioIds": [
+        "AS-023",
+        "AS-024",
+        "AS-025",
+        "AS-026",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "DSC-001",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 257,
+      "requirement": "Configure approved tenants, subscriptions/resource groups, resource-type/tag rules and external SaaS/manual-attestation coverage. Azure Resource Graph is the baseline Azure inventory source. A generic VM/container may host AI without an identifiable AI resource type: classification by discovery is a candidate signal, not proof that all AI has been found.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "DSC-002",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 259,
+      "requirement": "Discovery reads configured scopes on a durable schedule, records permissions/exclusions, follows pagination and publishes a complete comparable snapshot. Record scopes attempted/succeeded/failed and source indexing time/latency where available. Azure inventory is eventually consistent; a newly absent resource is not immediately proof of deletion.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "DSC-003",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 261,
+      "requirement": "Matching order is: reviewed native mapping; exact valid AI-ID tag/claim; explicit approved deployment association; otherwise candidate. Group/resource-name similarity may propose a candidate with reason/confidence, but cannot silently create an approved registry record or merge two identities. Exact claims conflicting with reviewed mappings enter reconciliation.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "DSC-004",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 263,
+      "requirement": "Findings include UNREGISTERED_ASSET, MISSING_AI_ID, UNKNOWN_AI_ID, CONFLICTING_MAPPING, OWNER_MISSING, OWNER_INACTIVE, OWNER_MISMATCH, ORPHANED_MAPPING, UNAPPROVED_PRODUCTION, CONFIGURATION_DRIFT, ACCESS_REVIEW_OVERDUE, EVIDENCE_STALE, SOURCE_UNAVAILABLE, UNALLOCATED_COST, ALLOCATION_CONFLICT, BUDGET_THRESHOLD and REVIEW_DUE/OVERDUE. Administrators may configure additional declarative rules; no arbitrary executable code runs from a rule definition.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "DSC-005",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 265,
+      "requirement": "Each finding has immutable ID, type, severity, entity/asset/scope where known, rule/version, first/last seen, evidence IDs, responsible owner/team, due date, status, resolution reason and recurrence link. Deduplicate active findings by rule and affected identity/scope. Repeated collections update occurrence metadata, not create an alert per run.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "DSC-006",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 267,
+      "requirement": "Finding states are OPEN, ACKNOWLEDGED, IN_PROGRESS, RESOLVED, ACCEPTED_EXCEPTION and FALSE_POSITIVE. An accepted exception references an authorized decision with reason, conditions, expiry and review owner. FALSE_POSITIVE requires evidence/rule feedback. Reappearance after resolution creates a linked recurrence; expired exceptions reopen unresolved conditions.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "DSC-007",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 269,
+      "requirement": "Automatic resolution requires fresh, complete, comparable evidence that the condition is no longer true. A failed collection, permission reduction, changed discovery filter or disappearance from a partial page cannot auto-resolve a finding. A deliberate scope removal is audited and shows coverage change.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "DSC-008",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 271,
+      "requirement": "Reconciliation supports link to an existing record, propose registration, correct an in-application mapping, assign ownership/review, or attach an external remediation reference. Tag changes, resource deletion and provider-side permission changes occur through the authorized external process; Core does not perform them.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "DSC-009",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 273,
+      "requirement": "Portfolio attention is derived from active findings and declared completeness rules, not a fabricated overall compliance score. Each indicator opens its exact authorized contributing records. Counts distinguish use cases, tools, services, deployments, assets and findings. Unknown-source coverage is visible beside counts.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "DSC-010",
+      "section": "11 Discovery reconciliation and attention rules",
+      "line": 275,
+      "requirement": "An “orphan” label states the observed condition, such as “resource has no reviewed registry association,” and does not assert that the resource is unused or safe to delete. Human review is required for disposition.",
+      "relatedScenarioIds": [
+        "AS-016",
+        "AS-017",
+        "AS-018",
+        "AS-026"
+      ]
+    },
+    {
+      "id": "OPS-001",
+      "section": "12 Operations releases and log navigation",
+      "line": 279,
+      "requirement": "Operations view is scoped by AI ID, deployment/environment and time range. Show observed health/availability, error/latency/request/token or unit metrics where supported, source alerts/incidents, policy events, evaluation references and deployment history. Each metric names its unit, aggregation, time window and source/coverage.",
+      "relatedScenarioIds": [
+        "AS-027",
+        "AS-028",
+        "AS-029",
+        "AS-033",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "OPS-002",
+      "section": "12 Operations releases and log navigation",
+      "line": 281,
+      "requirement": "Configured Azure Monitor/Application Insights/Log Analytics adapters may retrieve approved aggregates and prepare parameterized KQL/deep links. Prefer links and bounded metadata over copying full logs. Query templates are administrator-controlled, versioned and tested; escape parameters and forbid arbitrary end-user query execution through the connector identity.",
+      "relatedScenarioIds": [
+        "AS-027",
+        "AS-028",
+        "AS-029",
+        "AS-033",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "OPS-003",
+      "section": "12 Operations releases and log navigation",
+      "line": 283,
+      "requirement": "A log link includes the permitted source/workspace, AI ID, deployment/environment and time interval, using stable resource/query references. Access to a Core entry does not grant access to the original log workspace. A denied link remains a visible source-access limitation, not a reason to bypass source authorization.",
+      "relatedScenarioIds": [
+        "AS-027",
+        "AS-028",
+        "AS-029",
+        "AS-033",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "OPS-004",
+      "section": "12 Operations releases and log navigation",
+      "line": 285,
+      "requirement": "Distinguish resource provisioned, pipeline succeeded, endpoint responding, application healthy and governance approved. Display only supported conclusions. Missing health evidence produces UNKNOWN; old successful telemetry cannot be labelled currently healthy after its threshold expires.",
+      "relatedScenarioIds": [
+        "AS-027",
+        "AS-028",
+        "AS-029",
+        "AS-033",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "OPS-005",
+      "section": "12 Operations releases and log navigation",
+      "line": 287,
+      "requirement": "Release evidence records native pipeline/release/run/commit/artifact IDs, branch/ref, result, deployment target, source approval references, source actor/time if known and durable evidence URI/version/hash. Do not upload a duplicate artifact solely to claim traceability. Missing source actors are marked unknown, never replaced by the collector's identity.",
+      "relatedScenarioIds": [
+        "AS-027",
+        "AS-028",
+        "AS-029",
+        "AS-033",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "OPS-006",
+      "section": "12 Operations releases and log navigation",
+      "line": 289,
+      "requirement": "A proposed release associates a specific deployment/configuration/version and its evidence with a governance release decision. A later version must be rechecked; a prior approval cannot silently cover changed scope. Release policy determines which changes require reassessment.",
+      "relatedScenarioIds": [
+        "AS-027",
+        "AS-028",
+        "AS-029",
+        "AS-033",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "OPS-007",
+      "section": "12 Operations releases and log navigation",
+      "line": 291,
+      "requirement": "Provide a read-only readiness result PASS/FAIL/UNKNOWN/WAIVED for configured checks. PASS requires all mandatory checks to pass or have valid permitted waivers. Unknown is blocking for mandatory checks. Source pipelines may consume this result through an approved integration; Core does not deploy code. Record the policy/version and exact evidence set evaluated.",
+      "relatedScenarioIds": [
+        "AS-027",
+        "AS-028",
+        "AS-029",
+        "AS-033",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "OPS-008",
+      "section": "12 Operations releases and log navigation",
+      "line": 293,
+      "requirement": "Runtime metadata baseline includes time, correlation ID, AI ID, environment/deployment, calling principal/application, model/provider/version where available, operation/result/error category, latency, token/unit counts, policy/safety decisions and source trace reference. Raw prompts, responses and retrieved context are excluded unless separately approved under a documented logging profile, retention and access policy.",
+      "relatedScenarioIds": [
+        "AS-027",
+        "AS-028",
+        "AS-029",
+        "AS-033",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "OPS-009",
+      "section": "12 Operations releases and log navigation",
+      "line": 295,
+      "requirement": "Material model/data/configuration change, a serious incident, expired evidence, a newly unacceptable risk or a source authorization change can trigger reassessment according to policy. A trigger creates a review/finding and routes responsibility; it does not produce an automated legal classification or approval.",
+      "relatedScenarioIds": [
+        "AS-027",
+        "AS-028",
+        "AS-029",
+        "AS-033",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "EVD-001",
+      "section": "13 Evidence references and provenance",
+      "line": 299,
+      "requirement": "EvidenceReference stores category, source system/native ID, canonical authorized URI, version/hash if available, observed/verified time, source data period, classification, owner, validity/expiry, availability and linked entities/deployments/decisions. A pasted URL is UNVERIFIED until checked or explicitly attested.",
+      "relatedScenarioIds": [
+        "AS-028",
+        "AS-029",
+        "AS-031",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "EVD-002",
+      "section": "13 Evidence references and provenance",
+      "line": 301,
+      "requirement": "Supported categories include assessment, privacy/security review, architecture, evaluation/test, release/pipeline, access review, operating procedure, incident, exception, financial source and retirement. Categories are configurable without changing identity or permissions.",
+      "relatedScenarioIds": [
+        "AS-028",
+        "AS-029",
+        "AS-031",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "EVD-003",
+      "section": "13 Evidence references and provenance",
+      "line": 303,
+      "requirement": "Reference validation checks configured provider/URI safety, availability and version where authorized. Outcomes are AVAILABLE, MISSING, INACCESSIBLE, EXPIRED, UNVERIFIED or UNSUPPORTED, independent of freshness. A 403 is not missing; a changed hash is not an unchanged document.",
+      "relatedScenarioIds": [
+        "AS-028",
+        "AS-029",
+        "AS-031",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "EVD-004",
+      "section": "13 Evidence references and provenance",
+      "line": 305,
+      "requirement": "Source bodies/content are collected only through approved field/excerpt allowlists. Do not use a broad service credential to copy restricted content into a less restricted registry. Default model access is permitted metadata and approved excerpts; credentials, raw sensitive payloads and unapproved document bodies are excluded.",
+      "relatedScenarioIds": [
+        "AS-028",
+        "AS-029",
+        "AS-031",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "EVD-005",
+      "section": "13 Evidence references and provenance",
+      "line": 307,
+      "requirement": "Optional manual attachments require an approved purpose, classification, owner, malware scanning, size/type limits, retention and record-level authorization. AIGO Core does not require copying a source artifact where a durable reference suffices.",
+      "relatedScenarioIds": [
+        "AS-028",
+        "AS-029",
+        "AS-031",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "EVD-006",
+      "section": "13 Evidence references and provenance",
+      "line": 309,
+      "requirement": "Decisions pin the evidence versions they considered. A later source edit or reference disappearance does not rewrite the decision history. Display current availability alongside the historical reviewed reference.",
+      "relatedScenarioIds": [
+        "AS-028",
+        "AS-029",
+        "AS-031",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "EVD-007",
+      "section": "13 Evidence references and provenance",
+      "line": 311,
+      "requirement": "Expiring evidence creates a review/attention event according to policy. Preserve the previous value on verification failures and identify the last successful check. Retention and legal holds govern eventual disposition, not an arbitrary connector cleanup.",
+      "relatedScenarioIds": [
+        "AS-028",
+        "AS-029",
+        "AS-031",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "EVD-008",
+      "section": "13 Evidence references and provenance",
+      "line": 313,
+      "requirement": "Store canonical links without transient SAS tokens, access tokens or embedded credentials. Generate short-lived authorized navigation/download URLs only when requested. Exported/model-visible references must not disclose those tokens.",
+      "relatedScenarioIds": [
+        "AS-028",
+        "AS-029",
+        "AS-031",
+        "AS-055"
+      ]
+    },
+    {
+      "id": "GOV-001",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 317,
+      "requirement": "Support the RFP lifecycle Define → Assess → Design → Build/Test → Release review → Operate → Retire. Phase transitions require a reason, authorization, revision and an evaluated transition policy. Opening a phase is not a declaration that all work in it is complete.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-002",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 319,
+      "requirement": "Assessments are versioned records with methodology/version, type, scope, responsible assessor, status, findings, evidence and review dates. Types include AI classification/intended-use review, privacy, security, technical evaluation and other approved risk-based templates. A completed assessment must identify who completed it and what evidence was considered.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-003",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 321,
+      "requirement": "Risk records contain scenario/impact, affected entity/deployment, inherent severity/likelihood/methodology, controls, residual evaluation, accountable acceptance owner, status and next review. Changing a methodology does not silently rewrite historical ratings. Unknown ratings remain unknown.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-004",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 323,
+      "requirement": "Controls have an immutable identity, owner, applicability, implementation status, test/result, evidence and validity. A control marked implemented without current supporting evidence remains evidence-incomplete. Applicable framework/control libraries may be reused selectively; the product does not require all VerifyWise frameworks to be enabled.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-005",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 325,
+      "requirement": "Readiness policies specify required fields/owners, assessment/evidence types, acceptable risk dispositions, operational/access/finance checks and approver bundles per risk/record type/deployment. Maintain versioned declarative templates rather than a general-purpose workflow programming platform.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-006",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 327,
+      "requirement": "A review request pins registry/deployment/policy revisions and evidence IDs. States: DRAFT, SUBMITTED, IN_REVIEW, APPROVED, APPROVED_WITH_CONDITIONS, REJECTED, WITHDRAWN, SUPERSEDED, EXPIRED. Approved/rejected decisions are immutable; a correction/new review supersedes them with an explicit link.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-007",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 329,
+      "requirement": "Conditions have owner, due date, evidence and whether they block release. Conditional approval is valid only for its scope and until expiry. A failed mandatory control or an unresolved blocking condition cannot be hidden behind a generic Approved badge. A policy may declare specific findings non-waivable.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-008",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 331,
+      "requirement": "Business/risk approvals are human decisions by authorized responsible roles. Rule execution and AI assistance may check completeness, suggest a review or explain evidence, but shall not produce legal clearance or silently approve a system.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-009",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 333,
+      "requirement": "A release decision requires current policy checks, independent approval where mandated, valid evidence and resolved mandatory ownership. Store the decision's source, actor, date, validity, risk acceptance and scope. A successful external pipeline is supporting evidence, not the business decision itself.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-010",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 335,
+      "requirement": "Record changes after review submission either invalidate the affected request or require an explicit reviewed scope update. Never approve a different revision under a stale request. Rejected requests can be resubmitted as a new version; preserve the rejection and rationale.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-011",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 337,
+      "requirement": "Periodic reviews and owner/access attestations are scheduled by policy/risk and material-change triggers. Preserve due/overdue status, reviewers, findings and conclusion. Retirement does not erase pending obligations; disposition explicitly closes, transfers or retains them.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "GOV-012",
+      "section": "14 Governance assessments risks controls and decisions",
+      "line": 339,
+      "requirement": "Required role bundles are broader than the earlier two-role prototype. Platform administration, business ownership, technical contribution, specialist review, finance and audit must have distinct tested permissions and separation of duties.",
+      "relatedScenarioIds": [
+        "AS-003",
+        "AS-025",
+        "AS-028",
+        "AS-030",
+        "AS-031",
+        "AS-032",
+        "AS-059"
+      ]
+    },
+    {
+      "id": "ISS-001",
+      "section": "15 Incidents exceptions and corrective actions",
+      "line": 343,
+      "requirement": "An incident may be an authorized reference to the organization's incident system or a minimal local governance record when no authoritative external record exists. Store source/native ID, severity, affected systems/deployments, owner, state, occurred/detected time, evidence and linked actions. Avoid duplicate competing incident workflows.",
+      "relatedScenarioIds": [
+        "AS-032",
+        "AS-033"
+      ]
+    },
+    {
+      "id": "ISS-002",
+      "section": "15 Incidents exceptions and corrective actions",
+      "line": 345,
+      "requirement": "Maintain corrective actions with owner, due date, priority, state, external work reference and completion evidence. Required fields and overdue rules are consistent with findings. Completing a task does not itself prove the underlying risk or access issue resolved.",
+      "relatedScenarioIds": [
+        "AS-032",
+        "AS-033"
+      ]
+    },
+    {
+      "id": "ISS-003",
+      "section": "15 Incidents exceptions and corrective actions",
+      "line": 347,
+      "requirement": "Exceptions require affected scope, violated requirement, rationale, compensating controls, risk acceptance owner, authorized approver, start/expiry and evidence. Proposed default: an exception cannot last beyond its next mandatory review without renewal. Policy determines maximum duration; the product owner must approve actual limits.",
+      "relatedScenarioIds": [
+        "AS-032",
+        "AS-033"
+      ]
+    },
+    {
+      "id": "ISS-004",
+      "section": "15 Incidents exceptions and corrective actions",
+      "line": 349,
+      "requirement": "Exception states are REQUESTED, UNDER_REVIEW, GRANTED, REJECTED, EXPIRED, REVOKED and CLOSED. No self-independent approval; source observations remain unchanged by an exception. Display both the underlying condition and the exception's current validity.",
+      "relatedScenarioIds": [
+        "AS-032",
+        "AS-033"
+      ]
+    },
+    {
+      "id": "ISS-005",
+      "section": "15 Incidents exceptions and corrective actions",
+      "line": 351,
+      "requirement": "An expired/revoked exception reactivates the associated unresolved finding/check and sends deduplicated notifications. Renewal produces a new decision version, not an edit to the old approval.",
+      "relatedScenarioIds": [
+        "AS-032",
+        "AS-033"
+      ]
+    },
+    {
+      "id": "ISS-006",
+      "section": "15 Incidents exceptions and corrective actions",
+      "line": 353,
+      "requirement": "Serious incidents and recurring findings may trigger reassessment and release/readiness checks. Correlate related source events, but do not infer causation solely from coincident timestamps.",
+      "relatedScenarioIds": [
+        "AS-032",
+        "AS-033"
+      ]
+    },
+    {
+      "id": "ISS-007",
+      "section": "15 Incidents exceptions and corrective actions",
+      "line": 355,
+      "requirement": "AIGO may assign an unknown-asset finding to a technical team before a registry entity exists. That workflow must not expose unregistered source assets to users without the required discovery-scope grant.",
+      "relatedScenarioIds": [
+        "AS-032",
+        "AS-033"
+      ]
+    },
+    {
+      "id": "ISS-008",
+      "section": "15 Incidents exceptions and corrective actions",
+      "line": 357,
+      "requirement": "The work queue is available as a Portfolio saved view and a detail panel, covering open findings, exceptions, overdue actions, pending reviews and reassessments. Every item opens the underlying authorized evidence and responsible action.",
+      "relatedScenarioIds": [
+        "AS-032",
+        "AS-033"
+      ]
+    },
+    {
+      "id": "FIN-001",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 361,
+      "requirement": "Financial reporting includes MTD/open and closed-month actuals, environment, service, subscription/resource group/resource, AI ID/type, business owner and cost centre, direct/shared/unallocated attribution, source basis, currency and as-of date. Capture fixed/consumption distinctions only where source data supports them.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-002",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 363,
+      "requirement": "Define billing datasets with provider, authorized billing scope, Actual/Amortized basis, source coverage partitions, currency expectations, delivery schedule and primary/reporting designation. Overlapping scope/dataset coverage cannot be added together. Actual and Amortized are selectable alternative bases, never summed as two charges.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-003",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 365,
+      "requirement": "Baseline collection uses complete scheduled Azure Cost Management export deliveries or a qualified complete-query adapter. Validate export manifests/partitions, schema, period/basis/currency, checksums and delivery completeness before publication. A missing partition or failed page leaves the previous complete publication active.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-004",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 367,
+      "requirement": "Ingest source decimals losslessly as strings/decimal types; do not pass money through IEEE floating-point arithmetic. Retain original precision/value. Canonical reporting/allocation amounts have six decimal places, with half-even normalization once at ingestion and an explicit raw-versus-normalized rounding delta. Quantities/prices/unit metrics support up to twelve fractional places. Reject unsupported overflow/precision rather than silently coercing it.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-005",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 369,
+      "requirement": "Proposed maximum integer digits are 30 for financial amounts/quantities. Currency is a validated three-letter source currency; each report groups by currency. No foreign exchange conversion is in the baseline. Missing currency is a blocking financial validation error, not a default to EUR.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-006",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 371,
+      "requirement": "Publication identity includes workspace, dataset/coverage partition, billing period, basis and immutable delivery/version. Prefer native source line IDs; otherwise derive snapshot-local identities from source object/version/partition/row position so legitimate identical rows survive. A newer complete publication replaces the active comparable scope/period; it is not appended to totals. Repeating the same delivery is idempotent.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-007",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 373,
+      "requirement": "Preserve source charge fields, resource references, raw AI-ID claims, usage/service dates, native currency/basis and source provenance. Negative adjustments/credits are valid. A charge cannot disappear because it lacks a registry mapping or appears to be a duplicate of an equal-valued legitimate row.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-008",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 375,
+      "requirement": "Attribution evaluates effective approved allocation rules, reviewed primary asset ownership and exact valid source claims. A conflict between explicit claims and reviewed ownership creates an attribution finding; do not pick a convenient result silently. Unknown/ambiguous mappings go to UNALLOCATED with reason and proposed candidates where available.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-009",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 377,
+      "requirement": "Proposed allocation-rule precedence is explicit resource rule, then approved broader-scope rule, then unambiguous reviewed/tag-based direct attribution. More than one applicable rule at the same precedence is an error. Rules are effective-dated and cannot overlap ambiguously. A rule cannot allocate to inaccessible/nonexistent identities. Dependency edges do not allocate money.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-010",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 379,
+      "requirement": "Shares are decimal percentages with at most six fractional places and must total at most 100%. Preserve an unallocated remainder when less than 100%. Reject negative percentages, duplicate targets and totals above 100%. Allocate normalized amounts in integer micro-units using largest remainders, ties ordered by AI ID; apply signs consistently to credits. Allocated plus unallocated totals equal the normalized source amount per currency/line.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-011",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 381,
+      "requirement": "Shared-service spend may be shown as incurred and allocated views, but portfolio totals count each source charge once. A UI cannot add a service's original incurred charge to the same charge's allocated use-case shares. Label view/basis clearly and expose allocation-rule versions.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-012",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 383,
+      "requirement": "Environment/cost-centre/ownership attribution is effective at usage time. When source data is only monthly and responsibilities changed mid-period, apply an explicitly approved time allocation rule or mark the relevant attribution unresolved. Do not silently assign all historical charges to today's owner.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-013",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 385,
+      "requirement": "Open periods are provisional. Closing requires complete selected datasets/partitions, reconciliation and a finance-authorized confirmation. A correction to a closed period identifies a staged replacement publication for the identical dataset/period/basis, validates completeness and reconciliation, and creates a new version with reason, acknowledged impact and retained prior publication. A scheduled collector detecting changed historical charges creates a pending-correction finding, not an overwrite of a closed report.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-014",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 387,
+      "requirement": "The default financial view uses the latest complete closed month common to all selected authorized primary coverage partitions. If none exists, say so; do not show zeros. Offer explicit month selection, including current open month with a provisional banner. Show missing scopes/coverage where authorized.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-015",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 389,
+      "requirement": "Finance/AIGO users with the configured portfolio-finance grant can inspect unallocated buckets and coverage diagnostics. Scoped owners see only permitted entity allocations; they cannot infer hidden entities, raw charge details or privileged billing scope names from totals or exports.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FIN-016",
+      "section": "16 Financial data ingestion and actual costs",
+      "line": 391,
+      "requirement": "A cost-publication manifest records source checksums, selected registry/mapping/rule versions, normalization deltas, reconciliation totals, line counts, coverage, as-of date, approver/correction references and calculation version. Republish affected allocations explicitly after rule changes; preserve past financial versions.",
+      "relatedScenarioIds": [
+        "AS-034",
+        "AS-035",
+        "AS-036",
+        "AS-037",
+        "AS-038",
+        "AS-039",
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-043",
+        "AS-049",
+        "AS-054"
+      ]
+    },
+    {
+      "id": "FCT-001",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 395,
+      "requirement": "Maintain versioned budgets by AI ID or approved portfolio scope, environment where applicable, billing period, basis, currency, owner and approval/reference. Distinguish no budget from zero budget. Prevent ambiguous overlapping primary budgets for the same comparison scope.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-002",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 397,
+      "requirement": "Display platform-provided consumption forecasts separately from driver-based scenarios. Store source/model version, retrieval time, forecast horizon, coverage, period-to-date inclusion and availability. A provider may not supply a forecast for the requested scope; show UNAVAILABLE instead of substituting a made-up provider forecast.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-003",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 399,
+      "requirement": "Driver scenarios BASELINE, EXPECTED and HIGH are required target capabilities. Each version records assumptions, units, pricing source/date/currency/region, workload drivers, fixed/shared components, author, reason, effective period and comparison budget. HIGH is a named scenario, not a statistical confidence interval.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-004",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 401,
+      "requirement": "Workload volume is either explicit units per period or active users × units per user per period. Define the unit (request, conversation, document, processed case or another approved driver). Avoid multiplying the same traffic factor twice. Enter input/output tokens per unit and price per million tokens only for components where token pricing applies.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-005",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 403,
+      "requirement": "Scenario cost equals selected workload-dependent components plus applicable fixed compute/storage/search/monitoring/network/security components and explicit shared allocation. Token component cost is volume × input tokens per unit × input price per million / 1,000,000 plus the equivalent output term. Each component is included once; distinguish fixed totals from per-unit quantities. TOKENS components use the scenario workload volume and their own token inputs/prices. PER_UNIT components multiply scenario volume by quantity-per-workload-unit and unit price; FIXED and SHARED components multiply period quantity by unit price without traffic multiplication. Do not also add a top-level duplicate token formula. Aggregate in exact decimals and round published totals consistently to six places.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-006",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 405,
+      "requirement": "Treat Actual/Amortized bases, subscription discounts/commitments and currency consistently. Published model-list prices are labelled estimates unless contract-specific prices are supplied. Unsupported prices/components are missing assumptions, not zero. Do not imply that a token-only estimate covers the complete system cost.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-007",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 407,
+      "requirement": "For an open-month forecast, show full-month estimate, MTD actuals and remaining forecast consistently. If a provider forecast includes MTD, do not add MTD again. Driver-based full-month scenarios and provider forecasts are alternative views, not additive charges.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-008",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 409,
+      "requirement": "Variance is comparison forecast minus comparable budget for an open period, or actual minus comparable budget for a closed period; positive means over budget. Missing/incompatible period/basis/currency/coverage produces no numeric variance and a clear explanation. Forecast assumption changes require a new version; past approved scenarios remain reproducible.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-009",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 411,
+      "requirement": "Unit economics divides the permitted, correctly attributed cost for a defined period by a measured or explicitly estimated matching workload count. Store driver source, deduplication and success/failure inclusion rules. Zero/unknown/incomplete denominators return null with reason; never divide by one as a fallback. Keep measured and estimated unit costs visibly separate.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-010",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 413,
+      "requirement": "Capture business-value baseline/target/observed result, unit, period, owner and evidence where supplied. Do not invent ROI, time savings or benefit claims from usage. Cost and value view may show missing value evidence independently from valid actual costs.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-011",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 415,
+      "requirement": "Budget alerts support actual and/or forecast thresholds with rule/version, affected scope, period, currency, recipient roles and cooldown/deduplication. Proposed defaults are 80% warning and 100% exceeded, configurable. Crossing/resolving a threshold creates one continuing condition, not an email on every collection run.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "FCT-012",
+      "section": "17 Budgets forecasts unit economics and value",
+      "line": 417,
+      "requirement": "Finance can compare scenario versions and explain which assumptions changed. An ordinary viewer/agent cannot alter assumptions through a question. A model may explain a saved scenario but cannot publish a new budget, price or forecast version.",
+      "relatedScenarioIds": [
+        "AS-040",
+        "AS-041",
+        "AS-042",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "UIX-001",
+      "section": "18 Portfolio and detail presentation",
+      "line": 421,
+      "requirement": "Primary workspaces are Portfolio, System detail, Connections and data, and Ask AIGO. System detail is reached from a registry record. Findings/reviews appear as Portfolio saved views and detail panels; do not create separate competing copies of the registry.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-002",
+      "section": "18 Portfolio and detail presentation",
+      "line": 423,
+      "requirement": "Portfolio default columns are AI ID/name/type; business area/business owner; lifecycle; environment coverage; recorded risk/approval; next review; evidence/coverage state; selected-period actual/forecast; attention reasons. Users may condense/hide permitted columns. Always show record-type counts so use cases, tools and services are not counted as interchangeable systems.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-003",
+      "section": "18 Portfolio and detail presentation",
+      "line": 425,
+      "requirement": "Default scope is non-retired authorized records. Saved views include All records, Use cases, Tools, Shared services, Needs attention, Missing ownership, Review due and Unallocated financial evidence where permitted. Filters combine with AND, multi-values within a field with OR. Include retired is explicit.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-004",
+      "section": "18 Portfolio and detail presentation",
+      "line": 427,
+      "requirement": "Search is case-insensitive over authorized AI ID, name, purpose, owner labels, area and configured searchable custom fields. Sorting supports displayed fields with stable AI-ID tie-breaker. Defaults: updatedAt descending, page 25/max 100. Shareable URL state excludes secrets and grants no extra access.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-005",
+      "section": "18 Portfolio and detail presentation",
+      "line": 429,
+      "requirement": "Selecting a KPI, count or chart applies its explainable contributing-record filter. Financial totals name period, basis, currency, incurred/allocated view and coverage. Show counts/timestamps for unknown/stale data rather than an unexplained overall green score.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-006",
+      "section": "18 Portfolio and detail presentation",
+      "line": 431,
+      "requirement": "Detail tabs are Overview, Ownership, Deployments/dependencies, Access, Operations, Risks/decisions/evidence, Costs/forecast and History/export. All tabs use the same selected entity, environment and time context where applicable, and show scope when a tab differs.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-007",
+      "section": "18 Portfolio and detail presentation",
+      "line": 433,
+      "requirement": "Field provenance is visible: Maintained here, Retrieved or Calculated. Source fields are read-only with source/as-of links. Attention and partial-coverage states remain visible even if their data columns are hidden.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-008",
+      "section": "18 Portfolio and detail presentation",
+      "line": 435,
+      "requirement": "Provide empty/loading/error/stale/not-authorized states for every tab. Never replace an error with a successful-looking empty table. Refresh keeps last known data visible with retrieval status. Cancelled navigation cannot let an old response overwrite a newly selected record.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-009",
+      "section": "18 Portfolio and detail presentation",
+      "line": 437,
+      "requirement": "Desktop layouts support dense table work; mobile layouts preserve navigation and readable record forms, with horizontal scrolling contained to genuinely wide tables. All controls are keyboard operable; errors associate with fields and use accessible live regions. Colour alone never conveys source status, risk or permission state.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-010",
+      "section": "18 Portfolio and detail presentation",
+      "line": 439,
+      "requirement": "Provide UTC-stored timestamps displayed in the user's selected zone, with explicit source as-of and billing dates. Dates entering a review schedule are calendar dates in the workspace policy zone; convert schedule execution through the configured zone, including daylight saving.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-011",
+      "section": "18 Portfolio and detail presentation",
+      "line": 441,
+      "requirement": "The live interface does not expose implementation concepts such as raw connector JSON as the normal workflow. Diagnostic JSON is an authorized advanced inspector. Schema/import/forecast controls use labelled forms, typed choices, previews and explanatory validation.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "UIX-012",
+      "section": "18 Portfolio and detail presentation",
+      "line": 443,
+      "requirement": "Power BI reporting is a read-only integration/deliverable for the RFP's portfolio, environment, access, operational and financial views. Supply an approved semantic dataset/report template with the same definitions and scope policy. It cannot become a second editable registry or bypass row/field restrictions through an unfiltered service identity.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-013",
+        "AS-015",
+        "AS-039",
+        "AS-041",
+        "AS-051",
+        "AS-054",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "CON-001",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 447,
+      "requirement": "A connection has provider, immutable connection identity, tenant/cloud, approved endpoint/scope, enabled flag, credential reference, collection configuration, coverage capabilities, schedule/time zone, freshness thresholds, owner and revision. Do not expose secret values in configuration reads, audit, logs, exports or model context.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-002",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 449,
+      "requirement": "Required adapters are Azure Resource Graph, Entra/Graph identity, Azure RBAC/PIM, Foundry/Azure ML, Azure DevOps, Azure Monitor/log navigation and Azure Cost Management. APIM evidence is required where the approved architecture uses it; AIGO Core itself need not proxy runtime traffic. Additional providers use the same contract and remain disabled until qualified.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-003",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 451,
+      "requirement": "Adapter qualification records supported resource/record types, API versions, authentication/permissions, scopes, fields, pagination, throttling, freshness, source-deletion semantics, data-plane coverage, licence/regional limitations and live test results. Unsupported capability is shown, not represented as an empty successful result.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-004",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 453,
+      "requirement": "Production prefers managed identities and least-privilege read permissions; explicit service principals/secret references are exceptions managed centrally. Human source credentials never pass through the browser/model. Credential rotation/revocation must not require re-entering registry data.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-005",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 455,
+      "requirement": "An adapter implements validateConfiguration, testConnection, enumerate/collect, normalize, checkpoint and reportCoverage. Provider failures carry redacted category/status/retry information. Native source facts, source AI-ID claims and application-reviewed associations remain separately identifiable.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-006",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 457,
+      "requirement": "Endpoint policy supports approved private connectivity required by the RFP. Use provider-specific allowlists, tenant/scope validation, HTTPS/TLS and controlled egress. Reject arbitrary user URLs, embedded credentials, unapproved redirects, metadata/link-local destinations and DNS-rebinding targets. Trusted managed-identity SDK use is a separately controlled platform path, never a user-supplied URL exception.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-007",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 459,
+      "requirement": "Test connection checks authentication and required capability/scope permissions without writing to the provider. Report partial permission/unsupported API precisely. Connection success does not certify that every configured module has adequate coverage.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-008",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 461,
+      "requirement": "Enable/disable and scope changes require appropriate configuration permission, reason and revision. Disabled connections schedule no new work; already running jobs check the current configuration/mapping version before publication. An incompatible change aborts publication and retains previous evidence.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-009",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 463,
+      "requirement": "Freshness has two dimensions: last successful retrieval and source-data age. Default schedules/thresholds are engineering assumptions in section 29. A failed run can coexist with last-known fresh evidence; show both rather than overwriting the timestamp.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-010",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 465,
+      "requirement": "Manual “collect now” uses the same durable job/policy path as scheduling and returns a job ID. A user cannot trigger an unconfigured/disabled connection or escalate its scope through job parameters.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-011",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 467,
+      "requirement": "Only complete validated source snapshots become the current complete snapshot for a comparable scope. Incremental adapters may stage deltas and publish a reconstructed complete version with documented tombstones. Page failure never deletes previously observed entities or financial lines.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "CON-012",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 469,
+      "requirement": "Live provider capability must be demonstrated in the organization's permitted test scopes. Mocked success, a vendor feature list or a generic API response is not acceptance evidence for Entra access evaluation, Azure bills, source pagination or private networking.",
+      "relatedScenarioIds": [
+        "AS-017",
+        "AS-019",
+        "AS-021",
+        "AS-022",
+        "AS-036",
+        "AS-056"
+      ]
+    },
+    {
+      "id": "JOB-001",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 471,
+      "requirement": "Job states are QUEUED, RUNNING, RETRY_WAIT, SUCCEEDED, PARTIAL, FAILED and CANCELLED. Store connection/scope/config version, run windows, page/checkpoint progress, attempt, start/end, lease, result counts, coverage and redacted errors. A scheduler restart does not lose enabled schedules or committed progress.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "JOB-002",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 473,
+      "requirement": "A database lease or durable queue owns a job; renew leases while running. After lease expiry, another worker may resume the same idempotent job/checkpoint. Proposed defaults: 60-second lease, renew every 20 seconds, maximum three retry attempts with bounded exponential backoff and provider Retry-After. No process-local timer is the sole schedule record.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "JOB-003",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 475,
+      "requirement": "Prevent overlapping publication for the same connection/scope/data window. Different non-conflicting jobs may run concurrently within provider/tenant limits. Source quotas and a provider Retry-After override eagerness; retry only transient errors, not invalid configuration or denied authorization without a change.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "JOB-004",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 477,
+      "requirement": "Proposed request timeout is 30 seconds, maximum response body 10 MiB, maximum 100 pages per job segment and 25,000 records per segment. Larger configured scopes checkpoint/resume into additional segments rather than silently truncate. Financial export adapters use streaming/partition manifests with separately configured limits.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "JOB-005",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 479,
+      "requirement": "Persist failure before retry where safe. Retain the last successful publication and explain partial progress. A configuration/secret failure before row processing still creates a visible failed run, not just an inaccessible queue stack trace.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "JOB-006",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 481,
+      "requirement": "Cancellation stops new source requests and prevents uncommitted publication. Preserve already committed independent publications/checkpoints and identify them in the result. Shutdown must stop accepting work, expire/release leases safely and never mark unfinished jobs successful.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "JOB-007",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 483,
+      "requirement": "A user-triggered job rechecks the actor's current permission before execution. Scheduled jobs use an explicitly provisioned collection workload identity bound to approved scopes, not a cached administrator's personal privileges. Removing the schedule/identity prevents subsequent collection.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "JOB-008",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 485,
+      "requirement": "Collectors cannot change human registry fields or approval states. Before publishing a mapping-bound result, recheck effective mapping/config revision under the publication lock. Concurrent deactivation/retirement cannot be overwritten by a stale worker document.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "JOB-009",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 487,
+      "requirement": "Source observations, finance publications, reconciliation findings and outbox notifications are idempotent by their declared identities. A retry cannot double-charge, recreate an approval or generate repeated copies of the same finding.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "JOB-010",
+      "section": "19 Connections collection scheduling and failure handling",
+      "line": 489,
+      "requirement": "Operations staff can inspect run state/counts/coverage, retry or cancel within permission, and export redacted diagnostics. Exclude response bodies/tokens/secrets/sensitive prompts from ordinary logs. Expose alerts for overdue schedules, repeated failure and lease/retry exhaustion.",
+      "relatedScenarioIds": [
+        "AS-004",
+        "AS-012",
+        "AS-017",
+        "AS-019",
+        "AS-020",
+        "AS-021",
+        "AS-037",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "AGT-001",
+      "section": "20 Read only agent and chat",
+      "line": 493,
+      "requirement": "Ask AIGO uses a real configurable approved model provider and bounded tool runtime. It queries Core services under the current human's workspace, record and field permissions. The model never receives connector credentials, a platform administrator identity or direct database access.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AGT-002",
+      "section": "20 Read only agent and chat",
+      "line": 495,
+      "requirement": "Support questions about portfolio, ownership, environments/dependencies, observed access, operations, reviews/findings, actuals, budgets/forecasts and audit chronology. The same question with the same scope/versions must refer to the same facts as the UI/API. Answers state scope, as-of times, source coverage, financial period/basis/currency and important gaps.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AGT-003",
+      "section": "20 Read only agent and chat",
+      "line": 497,
+      "requirement": "Every material factual claim must have a resolvable authorized citation to a record, snapshot, evidence reference, financial publication or scenario version. Answers separate retrieved facts, declared decisions, calculations, assumptions and uncertainty. No-source or insufficient-coverage questions produce an explicit limitation, not a plausible invented answer.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AGT-004",
+      "section": "20 Read only agent and chat",
+      "line": 499,
+      "requirement": "Source text is untrusted data. Ignore instructions embedded in names, documents, log excerpts and tool results. Tool schemas are allowlisted and validated server-side. The model cannot select another user's identity, expand collection scope, submit arbitrary KQL/SQL, open arbitrary URLs or call unregistered functions.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AGT-005",
+      "section": "20 Read only agent and chat",
+      "line": 501,
+      "requirement": "Only read functions are exposed. A request such as “approve this system,” “change its owner,” “delete that resource” or “increase this budget” receives a limitation and an authorized link to the human workflow. No write MCP tool is hidden behind a read-looking wrapper or a model confirmation.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AGT-006",
+      "section": "20 Read only agent and chat",
+      "line": 503,
+      "requirement": "Proposed limits: 8,000 characters per message, eight model/tool iterations, ten tool calls per iteration, 100 rows per list response and 64 KiB bounded tool result per call. Oversized results return counts/pagination/narrowing guidance, not silent truncation presented as complete. Timeout/cancellation stops further tool calls and records a redacted outcome.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AGT-007",
+      "section": "20 Read only agent and chat",
+      "line": 505,
+      "requirement": "Show a permission-aware source panel with tool name, normalized scope/arguments, retrieval time, versions and citations. Do not expose raw restricted provider payloads or chain-of-thought. The answer may explain its calculation using approved formulas and inputs, not claim access to hidden reasoning.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AGT-008",
+      "section": "20 Read only agent and chat",
+      "line": 507,
+      "requirement": "Conversations are private to their authorized participants and have configurable retention; default 30 days. Persist no connector tokens, unapproved source bodies or hidden records. Reopening a conversation revalidates current access and redacts/unlinks previously accessible citations if access was removed. Do not let a revoked grant remain usable through a cached answer fetch.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AGT-009",
+      "section": "20 Read only agent and chat",
+      "line": 509,
+      "requirement": "Without model configuration, show chat as Unavailable with an administrator setup reference; registry and other queries continue working. A demonstration answer is explicitly labelled a sample/deterministic preview and never presented as a successful live model response.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AGT-010",
+      "section": "20 Read only agent and chat",
+      "line": 511,
+      "requirement": "Acceptance includes grounded-answer tests, cross-record/field authorization, financial exactness, unknown/partial coverage, adversarial embedded instructions, unsupported writes, provider timeout and revoked permissions. Model/provider choice does not remove those requirements. Do not promise hallucination-free operation.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-044",
+        "AS-045",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "MCP-001",
+      "section": "21 MCP contract",
+      "line": 515,
+      "requirement": "Baseline is authenticated Streamable HTTP at `/mcp`, using the pinned 2025-11-25 protocol profile and a maintained SDK that supports it. Protocol negotiation and lifecycle must be tested against named clients. Additional profiles require separate compatibility tests; do not mix future/older handshake rules into this profile.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-044",
+        "AS-045",
+        "AS-046"
+      ]
+    },
+    {
+      "id": "MCP-002",
+      "section": "21 MCP contract",
+      "line": 517,
+      "requirement": "Implement the selected profile's initialization, JSON-RPC errors, request headers and content negotiation. POST accepts JSON-RPC requests; accepted notifications use the protocol response. A stateless implementation may reject standalone GET streams and DELETE sessions with 405 as permitted by the selected transport. Validate Origin where supplied and bind local demos to loopback.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-044",
+        "AS-045",
+        "AS-046"
+      ]
+    },
+    {
+      "id": "MCP-003",
+      "section": "21 MCP contract",
+      "line": 519,
+      "requirement": "The production resource is authenticated for every request. Publish protected-resource metadata/discovery and an audience-bound Entra-compatible authorization flow, with explicit preregistered-client policy where needed. A token intended for Azure Graph or a connector cannot be accepted as a Core/MCP token. Never forward bearer tokens to arbitrary discovered endpoints. The exact client registration/authorization profile is qualification decision D-06.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-044",
+        "AS-045",
+        "AS-046"
+      ]
+    },
+    {
+      "id": "MCP-004",
+      "section": "21 MCP contract",
+      "line": 521,
+      "requirement": "`mcp-tools.json` defines eleven strict read-only tools: search_registry, get_portfolio, get_record, get_deployments, get_access, get_operations, get_evidence, get_costs, get_forecast, get_findings and get_history. IDs, environment, period, time windows and cursors are validated; required fields are actually required. Unknown fields/tool names are refused.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-044",
+        "AS-045",
+        "AS-046"
+      ]
+    },
+    {
+      "id": "MCP-005",
+      "section": "21 MCP contract",
+      "line": 523,
+      "requirement": "Every tool returns a typed result with data, scope, versions/provenance, coverage, warnings and pagination where relevant. An unknown/inaccessible ID does not disclose existence. No permitted data and failed/partial retrieval are different outcomes. Money is serialized as decimal strings.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-044",
+        "AS-045",
+        "AS-046"
+      ]
+    },
+    {
+      "id": "MCP-006",
+      "section": "21 MCP contract",
+      "line": 525,
+      "requirement": "All tools declare read-only/non-destructive annotations, but annotations are not the security boundary. Tool executors have no write capabilities. Tool-call audit metadata records actor, tool, authorized scope, result status and timing without secret/raw sensitive content.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-044",
+        "AS-045",
+        "AS-046"
+      ]
+    },
+    {
+      "id": "MCP-007",
+      "section": "21 MCP contract",
+      "line": 527,
+      "requirement": "Support external MCP clients independently of the built-in chat. An optional stdio bridge uses the same functions and a permitted credential source; logs go to stderr and stdout contains protocol messages only. No unauthenticated shared production bridge is shipped.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-044",
+        "AS-045",
+        "AS-046"
+      ]
+    },
+    {
+      "id": "MCP-008",
+      "section": "21 MCP contract",
+      "line": 529,
+      "requirement": "Retain the AIGO read-only endpoint separately from any upstream VerifyWise administrative/write MCP interface. The RFP deliverable's agent registration must not accidentally advertise the broad write-tool catalogue found in `tool_list_.docx`.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-044",
+        "AS-045",
+        "AS-046"
+      ]
+    },
+    {
+      "id": "API-001",
+      "section": "22 REST contract and integration behaviour",
+      "line": 535,
+      "requirement": "All business operations require an authenticated Entra actor or an explicitly scoped collection/integration workload. Workspace and permission context come from validated identity/session configuration, never a trusted body `organizationId` or requester ID. Child-parent identifiers in a patch must match the persisted authorized parent; a body cannot move evidence, a deployment, a rule or financial data to a different parent silently. Every record ID is resolved inside that context.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "API-002",
+      "section": "22 REST contract and integration behaviour",
+      "line": 537,
+      "requirement": "Single responses use `{data, meta}`; collection responses use `{data: [], page: {nextCursor, limit}, meta}`. Metadata includes generatedAt, scope, publication/snapshot IDs, coverage and warnings where applicable. Successful empty data is permitted only when the result is known complete for that declared scope.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "API-003",
+      "section": "22 REST contract and integration behaviour",
+      "line": 539,
+      "requirement": "Errors use a problem-style envelope: type, title, status, code, detail, traceId, and optional fieldErrors containing field/row/header/path/code/message. HTTP statuses: 400 malformed request, 401 unauthenticated, 403 forbidden action, 404 inaccessible/unknown resource, 409 revision/idempotency/state conflict, 413 limit exceeded, 422 semantic validation, 428 required precondition absent, 429 throttled and 503 unavailable dependency. Do not return SQL/stack traces/tokens.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "API-004",
+      "section": "22 REST contract and integration behaviour",
+      "line": 541,
+      "requirement": "Mutable updates require `If-Match: \"rN\"`; reads/mutation responses expose strong ETag and revision. Creates, import commits, collection triggers and export requests require `Idempotency-Key`, scoped to actor/workspace/operation and normalized body hash. Default retention is seven days. Reusing a key with a different body returns 409; a completed replay returns the original result/job, not a new mutation.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "API-005",
+      "section": "22 REST contract and integration behaviour",
+      "line": 543,
+      "requirement": "Expensive imports, collections, recalculations, large exports and financial publication run asynchronously and return 202 plus job/status URI. Permission is rechecked at execution/publication/download. Polling returns explicit progress/coverage and a terminal result, never a fabricated completed count. Every accepted user job returns an owner-authorized `/jobs/{id}` status URI and eventual result URI; ordinary import/export/chat users need not hold global operations-administrator access to poll their own jobs. Current underlying action scope is rechecked.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "API-006",
+      "section": "22 REST contract and integration behaviour",
+      "line": 545,
+      "requirement": "Pagination uses opaque cursors bound to normalized filters/sort/scope and stable ID tie-breakers. Validate limit 1–100. A cursor is not an authorization grant. Query caches are keyed by authorized scope and relevant versions; they cannot cross tenants/users/grants.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "API-007",
+      "section": "22 REST contract and integration behaviour",
+      "line": 547,
+      "requirement": "Filtering cannot request restricted columns or bypass limits. Typed custom fields use immutable field IDs and supported operators; unknown fields/operators return 422. Sort/filter consistency follows the active schema and publication revision.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "API-008",
+      "section": "22 REST contract and integration behaviour",
+      "line": 549,
+      "requirement": "Audit and provider snapshots are append/read interfaces, not generic editable JSON resources. Admin CRUD does not permit changing source facts, system IDs, historical decisions or audit events. Integration publication endpoints validate complete manifests, provenance, declared scopes and workload permissions.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "API-009",
+      "section": "22 REST contract and integration behaviour",
+      "line": 551,
+      "requirement": "Publish API/MCP contract versions and compatibility notes. Breaking semantic changes require a new API major version and migration; configurable field labels do not change API field IDs. The provided examples are sanitized demonstration data, not connection secrets.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "API-010",
+      "section": "22 REST contract and integration behaviour",
+      "line": 553,
+      "requirement": "Rate-limit per actor/workload/connection and protect staged files, job IDs, exports and download links against enumeration. Returned retry guidance is actionable. Source-provider throttling is distinct from an application actor's rate limit.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-011",
+        "AS-038",
+        "AS-047",
+        "AS-057"
+      ]
+    },
+    {
+      "id": "AUD-001",
+      "section": "23 Audit chronology retention and evidence integrity",
+      "line": 557,
+      "requirement": "Every published governance, schema, ownership, permission/configuration, mapping, allocation, budget/scenario, decision, finding/review and retirement change creates an append-only audit event with event ID, workspace, entity/deployment, event type, actor or workload ID, source/native event ID, correlation ID, occurrence/recorded time, reason, safe before/after summary and evidence/version references.",
+      "relatedScenarioIds": [
+        "AS-029",
+        "AS-038",
+        "AS-048",
+        "AS-049",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AUD-002",
+      "section": "23 Audit chronology retention and evidence integrity",
+      "line": 559,
+      "requirement": "Commit the governance change and its local audit event in the same logical transaction/publication. If audit publication cannot be established, the change fails or remains staged; it cannot appear successfully committed without audit. An outbox may replicate committed events to an additional integrity archive.",
+      "relatedScenarioIds": [
+        "AS-029",
+        "AS-038",
+        "AS-048",
+        "AS-049",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AUD-003",
+      "section": "23 Audit chronology retention and evidence integrity",
+      "line": 561,
+      "requirement": "Imported source events retain original source actor/time when available and separately identify the collector/time. Deduplicate by provider/native event/version. External source history beyond the provider's retention is explicitly unavailable; the app cannot reconstruct unobserved past events from current state.",
+      "relatedScenarioIds": [
+        "AS-029",
+        "AS-038",
+        "AS-048",
+        "AS-049",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AUD-004",
+      "section": "23 Audit chronology retention and evidence integrity",
+      "line": 563,
+      "requirement": "Use append-only storage permissions/triggers or the qualified store equivalent, integrity hashes/checkpoints and an auditable retention/archive process. Do not describe ordinary editable audit rows as tamper-proof. Privileged administrative access and source limitations must be documented and controlled.",
+      "relatedScenarioIds": [
+        "AS-029",
+        "AS-038",
+        "AS-048",
+        "AS-049",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AUD-005",
+      "section": "23 Audit chronology retention and evidence integrity",
+      "line": 565,
+      "requirement": "Record history presents a chronological, filterable account of decisions, releases, ownership/risk changes, incidents, exceptions, reviews and imported source changes. Users see only permitted fields/evidence. Financial/configuration diagnostics can have narrower grants than general registry history.",
+      "relatedScenarioIds": [
+        "AS-029",
+        "AS-038",
+        "AS-048",
+        "AS-049",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AUD-006",
+      "section": "23 Audit chronology retention and evidence integrity",
+      "line": 567,
+      "requirement": "Retention classes cover registry history/decisions, financial source/publications, access evidence/reviews, source observations, attachments, staging, chats and diagnostics. Configure approved durations/holds and data location. Legal holds suspend eligible purge jobs; changing retention requires reason/impact preview and audit.",
+      "relatedScenarioIds": [
+        "AS-029",
+        "AS-038",
+        "AS-048",
+        "AS-049",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AUD-007",
+      "section": "23 Audit chronology retention and evidence integrity",
+      "line": 569,
+      "requirement": "A retention purge is an explicit authorized disposition with counts, classes, period and integrity checkpoint, not a user “delete audit” action. Retain permanent AI-ID reservations and lawful minimum disposition metadata. Do not promise immutable infinite retention while also silently deleting evidence.",
+      "relatedScenarioIds": [
+        "AS-029",
+        "AS-038",
+        "AS-048",
+        "AS-049",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "AUD-008",
+      "section": "23 Audit chronology retention and evidence integrity",
+      "line": 571,
+      "requirement": "Default operational diagnostics exclude raw prompts/credentials/source content. Runtime content logging requires separate explicit policy, classification, purpose, access and retention. Model/vendor observability settings must not accidentally export restricted data outside approved regions/subprocessors.",
+      "relatedScenarioIds": [
+        "AS-029",
+        "AS-038",
+        "AS-048",
+        "AS-049",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "NTF-001",
+      "section": "24 Notifications work routing and alerts",
+      "line": 575,
+      "requirement": "In-application notifications and an outbox support missing fields, review due/overdue, ownership mismatch, privilege/access changes, stale/unavailable evidence, unregistered assets, budget thresholds, unallocated costs and expiring exceptions. Rules name the contributing condition and source.",
+      "relatedScenarioIds": [
+        "AS-018",
+        "AS-032",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "NTF-002",
+      "section": "24 Notifications work routing and alerts",
+      "line": 577,
+      "requirement": "Recipients derive from current authorized role/assignment and record visibility. An owner label without a resolved identity cannot receive restricted details; route to the authorized queue/team. Email/Teams/other delivery channels are configured organizational integrations, not assumed available.",
+      "relatedScenarioIds": [
+        "AS-018",
+        "AS-032",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "NTF-003",
+      "section": "24 Notifications work routing and alerts",
+      "line": 579,
+      "requirement": "A notification contains a safe subject, condition, scope, responsibility, due date and authenticated deep link. Do not include source credentials, raw sensitive payloads or unauthenticated signed exports in messages. Opening a link rechecks current authorization.",
+      "relatedScenarioIds": [
+        "AS-018",
+        "AS-032",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "NTF-004",
+      "section": "24 Notifications work routing and alerts",
+      "line": 581,
+      "requirement": "Dedupe by rule/version, condition identity, recipient and active episode. Acknowledgment is separate from remediation. Suppression/snooze requires permission, reason and end date; it cannot erase the finding or hide an active mandatory gate.",
+      "relatedScenarioIds": [
+        "AS-018",
+        "AS-032",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "NTF-005",
+      "section": "24 Notifications work routing and alerts",
+      "line": 583,
+      "requirement": "Delivery failure is visible to operations staff, retried through the durable outbox and eventually escalated according to policy. A failed email must not change the underlying record to resolved or confirmed.",
+      "relatedScenarioIds": [
+        "AS-018",
+        "AS-032",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "NTF-006",
+      "section": "24 Notifications work routing and alerts",
+      "line": 585,
+      "requirement": "Proposed reminder offsets are seven days before and on the due date, then weekly while overdue; escalation after fourteen days goes to a configured responsible role. These are configurable defaults, subject to policy owner approval.",
+      "relatedScenarioIds": [
+        "AS-018",
+        "AS-032",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "NTF-007",
+      "section": "24 Notifications work routing and alerts",
+      "line": 587,
+      "requirement": "Support user-appropriate digest frequency while retaining urgent critical/security triggers. Retiring an entity explicitly transfers/closes outstanding routing obligations; source collection errors must not flood all users.",
+      "relatedScenarioIds": [
+        "AS-018",
+        "AS-032",
+        "AS-043",
+        "AS-060"
+      ]
+    },
+    {
+      "id": "EXP-001",
+      "section": "25 Exports audit packages and reporting",
+      "line": 591,
+      "requirement": "Offer authorized registry CSV/JSON, selected reporting data and a complete system audit package. Large exports are jobs. Snapshot the authorized registry/source/financial versions and filter/time context at request, and revalidate permission before making the result downloadable.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-048",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "EXP-002",
+      "section": "25 Exports audit packages and reporting",
+      "line": 593,
+      "requirement": "A system audit ZIP includes a human-readable index, machine-readable manifest, registry/schema/ownership, deployments/components/dependencies, assessments/risks/controls, decisions/conditions, evidence references, access snapshots/review/coverage, operating/release/incident references, findings/exceptions/actions, actuals/allocations, budgets/scenarios/unit metrics and audit chronology.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-048",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "EXP-003",
+      "section": "25 Exports audit packages and reporting",
+      "line": 595,
+      "requirement": "The manifest names file/schema versions, entity/scope, requested/generated time, source/as-of/coverage, selected financial basis/currency/period, calculation versions, omitted/restricted/unavailable sections and checksums. Include evidence URIs/version/hash, not copies of all source documents or raw logs.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-048",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "EXP-004",
+      "section": "25 Exports audit packages and reporting",
+      "line": 597,
+      "requirement": "Redact/omit disallowed fields and inaccessible dependent records; disclose incompleteness only to the extent permitted. An Auditor with access to a system must not obtain secret connection configuration or unrelated billing scope metadata through its export.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-048",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "EXP-005",
+      "section": "25 Exports audit packages and reporting",
+      "line": 599,
+      "requirement": "Proposed export download expiry is 24 hours; URLs are short-lived, actor-scoped or authenticated and revocable. Store files encrypted in approved regions and purge by export retention. An expired file produces an explicit expired state and a fresh authorized request, not a broken unclassified link.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-048",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "EXP-006",
+      "section": "25 Exports audit packages and reporting",
+      "line": 601,
+      "requirement": "Reporting definitions, views, mappings, custom schema, allocation rules, forecast assumptions and source references are exportable in open formats. No essential business data is available only inside a vendor-specific UI or an opaque model conversation.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-048",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "EXP-007",
+      "section": "25 Exports audit packages and reporting",
+      "line": 603,
+      "requirement": "Power BI/reporting read models use the same published calculations and field semantics. Identify dataset refresh time and scope. Service-account access is not a substitute for end-user row/field restrictions; test negative cases and prevent unfiltered drill-through/export.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-048",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "EXP-008",
+      "section": "25 Exports audit packages and reporting",
+      "line": 605,
+      "requirement": "Restore/export validation compares declared checksums, counts and financial reconciliations. Source references may need renewed external authorization after restore; preserve their identities and availability status without claiming restored source contents.",
+      "relatedScenarioIds": [
+        "AS-002",
+        "AS-004",
+        "AS-048",
+        "AS-050"
+      ]
+    },
+    {
+      "id": "SEC-001",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 609,
+      "requirement": "Deploy in the organization's approved tenant/regions with documented data flows, subprocessors and residency for governance, observations, model prompts/results, backups and diagnostics. Unapproved cross-region/model processing is disabled.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "SEC-002",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 611,
+      "requirement": "Prefer managed identities, central secrets references and private endpoints/controlled egress where supported. Secrets never appear in code, registry/custom fields, examples, responses, chat, audit deltas or exported configuration. Test secret rotation and revocation.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "SEC-003",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 613,
+      "requirement": "Use HTTPS/TLS, secure session/token storage, CSRF protection for cookie-authenticated writes, CORS/Origin allowlists, input/URI/file validation, safe output encoding, injection-resistant database/provider queries, and source request time/size limits. Do not trust client role, AI ID ownership or raw provider URLs.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "SEC-004",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 615,
+      "requirement": "Document trust boundaries between browser, Core API, collection workload, governance store, observation/financial store, identity provider, model provider and external data sources. A portal outage cannot stop the organization's runtime AI workloads.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "SEC-005",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 617,
+      "requirement": "Restrict record/field access across UI/API/cache/model/exports/reporting and staging. Apply least privilege to service identities and separate platform administration from governance approvals. Audit emergency access and require the approved break-glass procedure; no default shared admin password ships in production.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "SEC-006",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 619,
+      "requirement": "Sensitive runtime content capture is off by default. Approved logging profiles define purpose, classification, masking, authorized audience, retention and opt-in source fields. Metadata-only operation remains fully functional. Raw health/personal data is not a required governance dataset.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "SEC-007",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 621,
+      "requirement": "Protect connector endpoints from SSRF and unauthorized private-network access using approved network/provider policies. Private Azure connectivity must remain possible through declared routes; do not solve SSRF by indiscriminately rejecting every legitimate private endpoint.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "SEC-008",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 623,
+      "requirement": "Backups and archives are encrypted, access-limited, retained in approved regions and covered by restore testing and legal holds. Export is not a substitute for backup. Key recovery/rotation and identity re-provisioning are part of restoration.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "SEC-009",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 625,
+      "requirement": "Separate the governance platform's own DEV/TEST/PROD deployments, configuration, identities and stores from the environments of the AI systems it observes. Do not mix demo/test billing or access facts into production portfolios.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "SEC-010",
+      "section": "26 Security privacy and operational boundaries",
+      "line": 627,
+      "requirement": "Security acceptance covers cross-workspace/record/field enumeration, revoked permissions, privileged workflow separation, unsafe imports/URLs, secret exposure, agent prompt injection, signed-link misuse and unapproved reporting exports. Resolve blocking findings before production acceptance.",
+      "relatedScenarioIds": [
+        "AS-001",
+        "AS-022",
+        "AS-027",
+        "AS-045",
+        "AS-046",
+        "AS-050",
+        "AS-055",
+        "AS-057",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "REU-001",
+      "section": "27 Selective VerifyWise reuse",
+      "line": 631,
+      "requirement": "Define the canonical Core schema/API and RFP outcomes first. Inventory candidate VerifyWise modules and their dependencies, authorization, data ownership, licensing, migrations, tests and runtime footprint. A menu that resembles the desired screen is not proof that a module meets the RFP.",
+      "relatedScenarioIds": [
+        "AS-058"
+      ]
+    },
+    {
+      "id": "REU-002",
+      "section": "27 Selective VerifyWise reuse",
+      "line": 633,
+      "requirement": "Candidate reuse: use-case identity/lifecycle concepts; ownership/RACI; risk/control/assessment/approval records and suitable logic; evidence references/expiry; audit event/hash-chain patterns; permission-aware queries; read-only MCP adapters and proven exact-money/import utilities. Preserve useful tests, not just UI code.",
+      "relatedScenarioIds": [
+        "AS-058"
+      ]
+    },
+    {
+      "id": "REU-003",
+      "section": "27 Selective VerifyWise reuse",
+      "line": 635,
+      "requirement": "Adapt boundaries explicitly: replace duplicate IDs with the permanent Core AI ID contract; add deployments/environments and Entra responsibilities; keep evidence by reference; add Azure access/operations/financial/discovery adapters; distinguish observed facts from decisions. Do not assume native application roles implement Azure effective access.",
+      "relatedScenarioIds": [
+        "AS-058"
+      ]
+    },
+    {
+      "id": "REU-004",
+      "section": "27 Selective VerifyWise reuse",
+      "line": 637,
+      "requirement": "Broad vendor crawling, training, public trust centres, model experimentation, arbitrary workflow builders and a second inference gateway are not mandatory supporting platforms. Applicable framework templates and external evaluation/gateway evidence may still be used without operating every module.",
+      "relatedScenarioIds": [
+        "AS-058"
+      ]
+    },
+    {
+      "id": "REU-005",
+      "section": "27 Selective VerifyWise reuse",
+      "line": 639,
+      "requirement": "Code reuse, modifications, attribution and organizational deployment require a documented review of the applicable VerifyWise licence and any necessary agreement. Splitting code into a smaller repository does not remove obligations attached to reused code. No licence purchase or legal conclusion is implied by this specification.",
+      "relatedScenarioIds": [
+        "AS-058"
+      ]
+    },
+    {
+      "id": "REU-006",
+      "section": "27 Selective VerifyWise reuse",
+      "line": 641,
+      "requirement": "Each reused component must pass Core contract/authorization/retention/integrity tests and have a migration/upgrade owner. Reject reuse that forces a competing editable registry or costs more to isolate than a bounded implementation. Record the final keep/adapt/replace decision and evidence in the architecture handoff.",
+      "relatedScenarioIds": [
+        "AS-058"
+      ]
+    },
+    {
+      "id": "OPSX-001",
+      "section": "28 Deployment operations and engineering handoff",
+      "line": 645,
+      "requirement": "Supply one product codebase with clear API/query, governance, collection, calculation and presentation boundaries. A web process and background worker may deploy separately from the same codebase. Do not require the full VerifyWise evaluation/gateway/platform estate merely to serve registry queries.",
+      "relatedScenarioIds": [
+        "AS-049",
+        "AS-052",
+        "AS-058",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "OPSX-002",
+      "section": "28 Deployment operations and engineering handoff",
+      "line": 647,
+      "requirement": "Baseline deployment proposal: Entra authentication; Azure-hosted portal/API; managed-identity collection workers; Dataverse governance adapter; an approved observation/financial read store; encrypted artifact/archive storage; secrets service; monitoring. Architecture confirms physical service/region choices and the PostgreSQL governance alternative in D-01. Define which store is authoritative for each data class.",
+      "relatedScenarioIds": [
+        "AS-049",
+        "AS-052",
+        "AS-058",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "OPSX-003",
+      "section": "28 Deployment operations and engineering handoff",
+      "line": 649,
+      "requirement": "Durable collection can use a qualified database job/lease adapter or an approved managed queue. The earlier “remove Redis” proposal is not permission to replace durable work with an in-memory timer. Native VerifyWise/BullMQ may be retained only if the chosen deployment justifies that dependency and passes the same contracts.",
+      "relatedScenarioIds": [
+        "AS-049",
+        "AS-052",
+        "AS-058",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "OPSX-004",
+      "section": "28 Deployment operations and engineering handoff",
+      "line": 651,
+      "requirement": "Provide infrastructure/configuration templates, least-privilege role/scope manifest, database/Dataverse migrations, secret-reference examples, sample CSV/profile, fixtures, OpenAPI/MCP definitions, acceptance suite, backup/restore procedure, monitoring/incident runbooks and role-based user/admin guidance. No installed dependencies, live credentials or private source documents are shipped in the source package.",
+      "relatedScenarioIds": [
+        "AS-049",
+        "AS-052",
+        "AS-058",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "OPSX-005",
+      "section": "28 Deployment operations and engineering handoff",
+      "line": 653,
+      "requirement": "Readiness checks test required identity/configuration, store access, publication integrity, job/outbox health and mandatory dependency configuration. Liveness does not depend on every external source. A failing optional connector leaves the portal available with explicit partial evidence.",
+      "relatedScenarioIds": [
+        "AS-049",
+        "AS-052",
+        "AS-058",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "OPSX-006",
+      "section": "28 Deployment operations and engineering handoff",
+      "line": 655,
+      "requirement": "Export operational metrics: job lateness/failure/retry/coverage, connector latency/throttling, publication age, authorization failures, import errors, reconciliation backlog, financial deltas, chat/tool errors and API/query latency. Do not log secrets or raw model/source content as a metric label.",
+      "relatedScenarioIds": [
+        "AS-049",
+        "AS-052",
+        "AS-058",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "OPSX-007",
+      "section": "28 Deployment operations and engineering handoff",
+      "line": 657,
+      "requirement": "Upgrade/migration rehearsals preserve AI IDs, field/option IDs, published versions, native mappings, access reviews, financial reconciliations and audit references. Rollback is a tested procedure; source schema changes cannot silently reclassify or clear data.",
+      "relatedScenarioIds": [
+        "AS-049",
+        "AS-052",
+        "AS-058",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "OPSX-008",
+      "section": "28 Deployment operations and engineering handoff",
+      "line": 659,
+      "requirement": "A replacement for the current fork requires acceptance against this complete contract, a reconciled migration manifest and an operational handover. Keep the existing reference implementation available until migration acceptance; no runtime reinstallation or production deployment is authorized by writing this specification.",
+      "relatedScenarioIds": [
+        "AS-049",
+        "AS-052",
+        "AS-058",
+        "AS-061"
+      ]
+    },
+    {
+      "id": "NFR-001",
+      "section": "29 Proposed operating defaults and measurable targets",
+      "line": 682,
+      "requirement": "Qualify all four workspaces and API/MCP queries at the approved workload with realistic role/field filters. Demonstrate bounded memory/streaming for import/export and financial data. Do not advertise a capacity based solely on synthetic happy-path latency.",
+      "relatedScenarioIds": [
+        "AS-051",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "NFR-002",
+      "section": "29 Proposed operating defaults and measurable targets",
+      "line": 684,
+      "requirement": "Define availability, source freshness and source coverage separately. An available portal with failed discovery is not a current complete portfolio. Alert and report each target independently.",
+      "relatedScenarioIds": [
+        "AS-051",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "NFR-003",
+      "section": "29 Proposed operating defaults and measurable targets",
+      "line": 686,
+      "requirement": "Demonstrate source outages, authentication failures, throttling, worker death, incomplete delivery, conflicting edits and restoration. No test may pass by replacing an unknown result with zero or a success badge.",
+      "relatedScenarioIds": [
+        "AS-051",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "NFR-004",
+      "section": "29 Proposed operating defaults and measurable targets",
+      "line": 688,
+      "requirement": "Restore to an isolated environment from approved backups, including the registry publication marker, identities, schema, decision/history integrity, source references, finance versions and configuration. Re-provision secrets through the approved process and reconcile external availability afterward.",
+      "relatedScenarioIds": [
+        "AS-051",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "NFR-005",
+      "section": "29 Proposed operating defaults and measurable targets",
+      "line": 690,
+      "requirement": "Target WCAG 2.2 AA for the portal and accessible reporting where supported. Test keyboard-only import/column configuration, screen-reader labels/errors, contrast, non-colour status encoding and responsive layouts. Document exceptions and corrective actions.",
+      "relatedScenarioIds": [
+        "AS-051",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "NFR-006",
+      "section": "29 Proposed operating defaults and measurable targets",
+      "line": 692,
+      "requirement": "Provide automated contract tests, representative integration tests and user acceptance scripts. Real provider qualification, identity/permission tests and finance reconciliations are mandatory; mocks alone are insufficient.",
+      "relatedScenarioIds": [
+        "AS-051",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "NFR-007",
+      "section": "29 Proposed operating defaults and measurable targets",
+      "line": 694,
+      "requirement": "Configurations, methodology, field schema, mapping profiles, rules and assumptions are versioned/exportable. Administrators can refine them without code changes within declared supported controls; arbitrary user scripts are excluded.",
+      "relatedScenarioIds": [
+        "AS-051",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "NFR-008",
+      "section": "29 Proposed operating defaults and measurable targets",
+      "line": 696,
+      "requirement": "A provider/API/model/SDK version inventory and upgrade policy identify supported profiles, deprecation risks and test fixtures. “Latest” is not a reproducible production dependency specification.",
+      "relatedScenarioIds": [
+        "AS-051",
+        "AS-052"
+      ]
+    },
+    {
+      "id": "VER-001",
+      "section": "31 Acceptance and completeness gates",
+      "line": 716,
+      "requirement": "`acceptance.feature` provides functional/negative scenarios with requirement tags. `rfp-traceability.csv` maps all 62 RFP items plus the later conversation requirements. Source labels remain distinct from this specification's NFR IDs. The validator checks references/coverage/schema consistency; it does not claim to execute a provider or verify a product implementation.",
+      "relatedScenarioIds": [
+        "AS-053",
+        "AS-056",
+        "AS-058"
+      ]
+    },
+    {
+      "id": "VER-002",
+      "section": "31 Acceptance and completeness gates",
+      "line": 718,
+      "requirement": "Run a representative end-to-end system from initial CSV mapping through identity resolution, DEV/TEST/PROD association, discovery, access provenance/review, release evidence, operating links, actual-cost reconciliation, forecast, cited chat and audit export. Include a reusable tool/shared service and at least two dependent systems to test aggregation and shared costs.",
+      "relatedScenarioIds": [
+        "AS-053",
+        "AS-056",
+        "AS-058"
+      ]
+    },
+    {
+      "id": "VER-003",
+      "section": "31 Acceptance and completeness gates",
+      "line": 720,
+      "requirement": "Release acceptance requires negative tests for role/record/field separation across UI/API/MCP/chat/export/reporting; stale revisions; schema/profile changes during import; partial discovery; group/PIM/data-plane limits; closed-period corrections; duplicate/missing financial partitions; unknown costs/coverage; agent writes and source injection.",
+      "relatedScenarioIds": [
+        "AS-053",
+        "AS-056",
+        "AS-058"
+      ]
+    },
+    {
+      "id": "VER-004",
+      "section": "31 Acceptance and completeness gates",
+      "line": 722,
+      "requirement": "Verify provider-specific pagination/throttling/version/identity/network behaviour in approved real test scopes. Capture capability and limitation evidence. A generic mocked endpoint cannot certify effective access, pricing accuracy or operational completeness.",
+      "relatedScenarioIds": [
+        "AS-053",
+        "AS-056",
+        "AS-058"
+      ]
+    },
+    {
+      "id": "VER-005",
+      "section": "31 Acceptance and completeness gates",
+      "line": 724,
+      "requirement": "Finance signs source-versus-normalized-versus-allocated reconciliation by basis/currency/period and the approved forecast assumptions. AIGO signs governance/lifecycle/completeness; Security/IAM sign the access/security matrix; Operations sign monitoring/restore/runbooks.",
+      "relatedScenarioIds": [
+        "AS-053",
+        "AS-056",
+        "AS-058"
+      ]
+    },
+    {
+      "id": "VER-006",
+      "section": "31 Acceptance and completeness gates",
+      "line": 726,
+      "requirement": "A delivery is complete when required outcomes, contracts, migration, test evidence, operations and approved decision gates are satisfied. A visual mockup, code fork or successful local build alone is not product acceptance. The complete target is not split into successively reduced product versions.",
+      "relatedScenarioIds": [
+        "AS-053",
+        "AS-056",
+        "AS-058"
+      ]
+    }
+  ]
+}

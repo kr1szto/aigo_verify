@@ -1,0 +1,75 @@
+{
+  "notice": "Mapping array is schema-checked as ColumnMapping. Owner labels require interactive Entra resolution; they are not trusted IDs.",
+  "delimiter": ";",
+  "encoding": "UTF-8-BOM",
+  "mapping": [
+    {
+      "sourceHeader": "AI Identifier",
+      "action": "EXISTING",
+      "fieldId": "39920c61-0140-5da4-9d4d-baee89379c06",
+      "blankPolicy": "KEEP_EXISTING"
+    },
+    {
+      "sourceHeader": "Title",
+      "action": "EXISTING",
+      "fieldId": "abb7f42c-1803-511f-931c-421a02e9c402",
+      "blankPolicy": "KEEP_EXISTING"
+    },
+    {
+      "sourceHeader": "Business purpose",
+      "action": "EXISTING",
+      "fieldId": "2326e246-3083-5da5-bb52-830e466ccbc6",
+      "blankPolicy": "KEEP_EXISTING"
+    },
+    {
+      "sourceHeader": "Process owner",
+      "action": "EXISTING",
+      "fieldId": "8f758fe2-4130-583c-ad8d-a70eab8d1cf3",
+      "blankPolicy": "KEEP_EXISTING"
+    },
+    {
+      "sourceHeader": "Product owner",
+      "action": "EXISTING",
+      "fieldId": "28475e8d-61b8-5ce4-ba6c-7a349b74d9d0",
+      "blankPolicy": "KEEP_EXISTING"
+    },
+    {
+      "sourceHeader": "Technical owner",
+      "action": "EXISTING",
+      "fieldId": "46515b46-0745-5255-ad57-e11049fb781f",
+      "blankPolicy": "KEEP_EXISTING"
+    },
+    {
+      "sourceHeader": "Business area",
+      "action": "EXISTING",
+      "fieldId": "afea28cf-9851-5e9d-a6b1-25bc089f9596",
+      "blankPolicy": "KEEP_EXISTING"
+    },
+    {
+      "sourceHeader": "Type",
+      "action": "EXISTING",
+      "fieldId": "45d80efd-b0fe-573c-8421-b0b7903e0cf9",
+      "blankPolicy": "KEEP_EXISTING",
+      "systemValueMappings": {
+        "Use case": "AI_SYSTEM",
+        "Tool": "AI_TOOL",
+        "Shared service": "SHARED_AI_SERVICE"
+      }
+    },
+    {
+      "sourceHeader": "Impact score",
+      "action": "EXISTING",
+      "fieldId": "15a275ab-3dc3-586c-917e-c3567410a655",
+      "blankPolicy": "KEEP_EXISTING"
+    },
+    {
+      "sourceHeader": "Unused note",
+      "action": "IGNORE"
+    }
+  ],
+  "ownerResolution": {
+    "business@example.org": "059c8f87-a9b4-5a28-981c-860a710764b1",
+    "product@example.org": "04d734df-7041-5dcd-972b-83f33eba6e6a",
+    "technical@example.org": "acec9f5f-7f9d-5623-a701-8c90d0ac4226"
+  }
+}
