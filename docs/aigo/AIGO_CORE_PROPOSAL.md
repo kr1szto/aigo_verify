@@ -18,12 +18,49 @@ Give the AIGO one place to maintain the organization's AI registry, see delivery
 
 | Screen | What the AIGO can do |
 | --- | --- |
-| Portfolio | Search and filter AI use cases/tools. See owner, business area, lifecycle, recorded risk/classification, evidence freshness, selected-month cost and attention reasons. Open an entry from any row. |
+| Portfolio | Maintain a configurable registry table: add custom columns, edit allowed cell values, rename labels, reorder/show/hide columns, and search/filter entries. See owner, business area, lifecycle, recorded risk/classification, evidence freshness, selected-month cost and attention reasons. Open an entry from any row. |
 | AI entry detail | Edit registry information; inspect owners, source mappings, source evidence and links, costs, and change history. Retire or restore the entry. |
-| Connections and data | Preview/commit the initial SharePoint CSV; configure API connections, mappings and schedules; inspect collection failures; manage cost allocations. |
+| Connections and data | Upload the initial SharePoint CSV, map its headers to registry columns, and preview/commit the import; configure API connections, source-object mappings and schedules; inspect collection failures; manage cost allocations. |
 | Ask AIGO | Ask natural-language questions grounded in the same authorized records and source snapshots. Show citations, timestamps, gaps and demo/live status. |
 
-CSV import is an action within Connections and data. Registry editing is a form within an entry. Costs appear within portfolio and detail, with month selection and a portfolio breakdown. Audit history appears within the entry; a collection log appears within Connections and data.
+CSV import is an action within Connections and data. Registry values can be edited inline in the portfolio or through the entry form. Column configuration is available from the portfolio toolbar. Costs appear within portfolio and detail, with month selection and a portfolio breakdown. Audit history appears within the entry; a collection log appears within Connections and data.
+
+## Configurable portfolio registry and CSV mapping
+
+The portfolio registry is an editable table backed by a configurable field schema. Column configuration and CSV mapping are part of the core scope.
+
+### Configure columns
+
+- Administrators can add custom columns, change their labels/descriptions, reorder them, and show/hide them. Supported types are text, long text, number, date, checkbox, single choice, multiple choice and URL. Choice columns have configurable allowed values; custom columns can be optional or required.
+- Every column has an immutable internal field ID. Renaming or moving a column preserves its values, import mappings, audit history and API identity. Display labels are never database keys.
+- The shared column definitions are organization-wide. Viewers may save personal visibility/order preferences; these do not change the registry schema or anyone else's view.
+- Essential system fields, including AI ID, remain present in the schema. Their display labels may change, but their identity/validation rules cannot be deleted or repurposed. AI ID remains immutable on existing entries. Hiding a column never deletes its data.
+- Registry-owned values are editable by Administrators inline and in the entry form, with the same server-side validation, revision checks and audit rules. Collected source observations and calculated costs/freshness remain read-only and visibly identify their origin.
+- Removing a custom column archives its definition and retains existing values/history. Restoring it restores access to those values. A field-type change that cannot preserve current values requires an explicit reviewed conversion; never silently discard or reinterpret data.
+- Custom fields are available consistently in portfolio/detail views, applicable search/filter controls, exports, the registry API and read-only MCP/chat results. Introducing a new required field flags incomplete existing entries instead of inventing values.
+
+### Import CSV through a mapping wizard
+
+1. **Upload.** Select the CSV and confirm encoding, delimiter and header row. Show actual source headers and sample rows before making changes. Support the existing SharePoint export without requiring users to rename its headers.
+2. **Map columns.** For each CSV header, select an existing registry field, create a new custom field with a chosen type, or ignore the column. Suggest matches from labels/aliases, but require a visible, reviewable mapping. Prevent two source columns from targeting the same field unless an explicit transformation is supported.
+3. **Set import behavior.** Map the source AI ID to the immutable system AI ID for matching existing entries. Offer create-only or create-and-update behavior; never treat a changed ID as a rename. New rows without an ID may receive a new ID only when the Administrator explicitly enables generation. Assign generated IDs transactionally at commit. CSV rows absent from the file are retained.
+4. **Resolve values.** Map source choice labels to allowed target values and select an explicit date format where ambiguous. Omitted/unmapped fields preserve existing values. Blank cells preserve existing values by default; clearing existing values requires an explicit selected policy and appears in the preview. Validate required fields, types, duplicate IDs and invalid values before commit.
+5. **Preview.** Show proposed column additions and row-level before/after differences, with new/updated/unchanged counts, ignored columns, warnings and blocking errors. No schema or registry changes occur during preview. Provide a row/column error report so the CSV can be corrected.
+6. **Commit.** Commit the reviewed schema additions and registry changes atomically with audit history. Reject a preview if the registry, mapping or field schema changed since validation. Repeating the same committed import must not create duplicate entries or apply the changes again.
+7. **Reuse.** Save a named mapping profile containing source-header-to-field-ID mappings and explicit value/blank/date policies. Reuse it on a later explicit import. Changed/missing headers and archived/incompatible target fields trigger review. Profiles do not establish continuous SharePoint synchronization.
+
+Example mapping:
+
+| CSV header | Registry field | Behavior |
+| --- | --- | --- |
+| AI Identifier | AI ID | Match an existing entry or preserve the imported ID on creation. |
+| Title | Name | Required text. |
+| Process owner | Business owner | Editable registry value. |
+| Division | Business area | Map to existing choices or review additions. |
+| Impact score | New custom field: Impact score | Administrator selects number type. |
+| SharePoint Modified By | Ignore | Do not import. |
+
+Column configuration and source-object mapping are different operations: CSV mapping decides where imported registry values go; a source-object mapping binds an external Jira/Azure/Git object to an AI ID for ongoing evidence retrieval.
 
 ## Essential capabilities to retain
 
@@ -76,9 +113,9 @@ Use a shared query layer for UI, REST, exports, MCP and chat. Keep registry data
 
 | Recorded requirement | AIGO Core treatment |
 | --- | --- |
-| Initial SharePoint CSV | Retained with preview, validation and commit. |
+| Initial SharePoint CSV | Retained with configurable CSV-to-registry column mapping, reusable profiles, preview, validation and commit. |
 | Application owns registry afterward | Retained; no ongoing SharePoint synchronization. |
-| Full registry maintenance | Retained through forms and API, including retirement/restore and history. |
+| Full registry maintenance | Retained through a configurable editable table, detail forms and API, including custom fields, retirement/restore and history. |
 | Permanent cross-tool AI ID | Retained, with explicit mappings and conflict handling. |
 | Automated API dashboard population | Retained for configured providers/scopes, with freshness and failures visible. |
 | Agent/chat access through MCP | Retained as read-only, grounded queries. |
@@ -87,7 +124,10 @@ Use a shared query layer for UI, REST, exports, MCP and chat. Keep registry data
 
 ## Verification required before replacing the current implementation
 
-- Import a representative registry, preserve IDs/ownership/links, edit an entry, and reject stale concurrent saves.
+- Add a typed custom column, edit its values, rename/reorder/hide it, and verify values and saved mappings still resolve to its immutable field ID.
+- Import a representative CSV with arbitrary headers, review/save the mapping profile, preserve IDs/ownership/links, edit an entry inline, and reject stale concurrent saves.
+- Reject invalid choice/date values and duplicate IDs without partial schema or row writes; verify omitted fields and default blank handling preserve existing data.
+- Reuse a profile on changed headers or an archived field and require mapping review before committing.
 - Run representative live-provider collectors, exercise pagination/permissions/rate limits, and preserve snapshots on failure.
 - Reconcile a billing month with direct/shared/unmapped charges and a corrected closed period, separated by currency.
 - Demonstrate that chat and direct MCP clients see the same authorized facts and expose no write tool.
